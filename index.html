@@ -34,6 +34,10 @@
       }
       root.dataset.theme = theme;
       root.classList.add('js');
+      // If the script file itself fails to load, drop back to the no-JS page (native audio, no dead controls).
+      window.addEventListener('error', function (event) {
+        if (event.target && event.target.tagName === 'SCRIPT') root.classList.remove('js');
+      }, true);
     })();
   </script>
 

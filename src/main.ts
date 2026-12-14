@@ -63,6 +63,7 @@ function applyFilter(filter: string): void {
     const match = filter === 'all' || row.dataset.cat === filter;
     row.classList.toggle('is-matched', match);
     row.classList.toggle('is-dimmed', !match);
+    row.inert = !match; // dimmed rows keep their space but are genuinely filtered out for keyboard and screen readers
     if (match) shown += 1;
   }
   for (const button of filters) button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
@@ -84,6 +85,8 @@ const live = one<HTMLElement>('#preview-status');
 const toggles = all<HTMLButtonElement>('[data-preview-toggle]');
 const elapsed = all<HTMLElement>('[data-elapsed]');
 const labelled = toggles.filter((button) => button !== sleeve); // the sleeve keeps its long label + aria-pressed
+const miniPlayer = one<HTMLElement>('.np');
+const sayHi = one<HTMLAnchorElement>('.say-hi');
 
 const clock = (seconds: number): string => `0:${String(Math.floor(seconds)).padStart(2, '0')}`;
 
@@ -92,9 +95,13 @@ function syncPlayer(): void {
   const time = Math.min(audio.currentTime, CLIP_SECONDS);
   const playing = !audio.paused && !audio.ended;
 
+  const active = playing || time > 0;
+
   root.classList.toggle('is-playing', playing);
   // Playing, or paused part-way through: keep the record out and the top-bar mini player visible.
-  root.classList.toggle('is-preview-active', playing || time > 0);
+  root.classList.toggle('is-preview-active', active);
+  // The mini player is about to hide: hand keyboard focus to its neighbour instead of losing it.
+  if (!active && miniPlayer.contains(document.activeElement)) sayHi.focus({ preventScroll: true });
   release.style.setProperty('--progress', String(Math.min(audio.currentTime / length, 1)));
 
   sleeve.setAttribute('aria-pressed', String(playing));
@@ -110,8 +117,11 @@ function togglePlayback(): void {
     return;
   }
   // play() is called synchronously inside the click so iOS Safari counts it as a user gesture.
-  audio.play().catch(() => {
-    live.textContent = 'Playback was blocked. Press play again to hear the preview.';
+  audio.play().catch((error: unknown) => {
+    // AbortError only means pause() won the race, and a broken file reports through the 'error' event below.
+    if (error instanceof DOMException && error.name === 'NotAllowedError') {
+      live.textContent = 'Playback was blocked. Press play again to hear the preview.';
+    }
     syncPlayer();
   });
 }
@@ -132,12 +142,12 @@ seek.addEventListener('keydown', (event) => {
   seekTo(audio.currentTime + step);
 });
 
-for (const type of ['play', 'pause', 'timeupdate', 'seeked', 'loadedmetadata']) audio.addEventListener(type, syncPlayer);
+for (const type of ['play', 'pause', 'timeupdate', 'seeked', 'loadedmetadata', 'emptied']) audio.addEventListener(type, syncPlayer);
 audio.addEventListener('play', () => {
   live.textContent = 'Playing 20-second preview of Not Going Anywhere.';
 });
 audio.addEventListener('pause', () => {
-  if (!audio.ended) live.textContent = `Preview paused at ${clock(audio.currentTime)}.`;
+  if (!audio.ended && audio.currentTime > 0) live.textContent = `Preview paused at ${clock(audio.currentTime)}.`;
 });
 audio.addEventListener('ended', () => {
   audio.currentTime = 0; // rewind so the record slides home and the mini player clears
@@ -145,6 +155,7 @@ audio.addEventListener('ended', () => {
   syncPlayer();
 });
 audio.addEventListener('error', () => {
+  audio.load(); // clear the failed state: back to 0:00, mini player hidden, next press tries again (preload="none", so no refetch yet)
   live.textContent = 'The preview could not load. The full EP is on Spotify and Apple Music.';
   syncPlayer();
 });

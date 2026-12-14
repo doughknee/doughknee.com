@@ -402,6 +402,9 @@ html:not(.js) .theme-toggle { visibility: hidden; }
   left: 0;
   right: 0;
   display: grid;
+  max-height: calc(100vh - 64px);
+  max-height: calc(100dvh - 64px); /* short or heavily zoomed screens: the drawer scrolls instead of running off the bottom */
+  overflow-y: auto;
   padding: 8px var(--gutter) 16px;
   background: var(--bg);
   border-top: 1px solid var(--line);
