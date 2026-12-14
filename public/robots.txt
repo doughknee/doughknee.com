@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /peggy/
+
+Sitemap: https://doughknee.com/sitemap.xml

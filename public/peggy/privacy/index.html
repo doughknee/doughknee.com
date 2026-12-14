@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peggy privacy policy</title>
+<meta name="description" content="How Peggy handles your data: on your device, no account, no analytics.">
+<meta name="theme-color" content="#4f5fd6">
+<link rel="canonical" href="https://doughknee.com/peggy/privacy/">
+<link rel="icon" href="/peggy/icon.png" sizes="512x512">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Peggy privacy policy">
+<meta property="og:description" content="How Peggy handles your data: on your device, no account, no analytics.">
+<meta property="og:url" content="https://doughknee.com/peggy/privacy/">
+<meta property="og:image" content="https://doughknee.com/peggy/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  color-scheme:light dark;
+  --bg:#fbfbfd; --panel:#fff; --ink:#15151b; --muted:#5c5e6b; --line:#e7e7ef;
+  --brand:#4f5fd6; --on-brand:#fff; --tint:#eef0ff; --shadow:0 24px 60px -32px rgb(21 21 27/.28);
+  --bezel:#0d0d12;
+  --max:1120px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0e0e13; --panel:#17171f; --ink:#ececf3; --muted:#a2a4b4; --line:#26262f;
+  --brand:#9aa5ff; --on-brand:#14142a; --tint:#1b1c2c; --shadow:0 24px 60px -32px rgb(0 0 0/.7);
+  /* The bezel is the one surface that cannot be shared between the themes.
+     #0d0d12 is 18.75:1 against the light --bg and 1.01:1 against this one --
+     the same colour to within one RGB unit, so the frame vanished and the
+     screenshots floated. Re-chosen here at 1.38:1, a notch above --line
+     (1.28:1) so it reads as a device frame rather than a hairline. */
+  --bezel:#2b2b36;
+}}
+/* The header is sticky and 65px tall, so an anchor jump would otherwise land
+   with the target tucked under it -- 17px of the h1 after the skip link at 390,
+   9px of the Capture eyebrow after "See how it works". On html rather than a
+   scroll-margin-top per target, so any anchor added later is covered too. */
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+/* 1.0625rem is 17px at the default root, so nothing moves for most people --
+   but a px here froze 36 of the 90 text elements, including both hero
+   buttons, the skip link and every FAQ question, while the rem-sized
+   headings around them grew. A reader on a larger font size got a 57.6px
+   headline over 17px answers. Everything else on the page is already rem. */
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:400 1.0625rem/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  -webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand)}
+
+/* keyboard access. The outline is offset so that on a brand-coloured button it
+   lands on the page background rather than disappearing into the fill. */
+.skip{position:fixed;left:-9999px;top:0;z-index:100}
+.skip:focus{left:10px;top:10px;padding:11px 18px;border-radius:11px;font-weight:600;
+  background:var(--brand);color:var(--on-brand);text-decoration:none;box-shadow:var(--shadow)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:4px}
+/* the skip target itself is focused programmatically; it should not draw a ring
+   around the whole page when it receives that focus */
+main:focus,main:focus-visible{outline:none}
+h1,h2,h3{line-height:1.1;letter-spacing:-.022em;margin:0}
+h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:700}
+h2{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:700}
+/* A card heading is sized by being a card heading, not by its level. On the
+   Peggy page the cards sit under an h2 and are h3; on the home page there is
+   no h2 above them, so that card is an h2 and must not become a section-sized
+   headline. */
+h3,.card h2{font-size:1.12rem;font-weight:650;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.lede{font-size:clamp(1.06rem,2vw,1.3rem);color:var(--muted);max-width:56ch}
+.muted{color:var(--muted)}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);
+  backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.stuck{border-bottom-color:var(--line)}
+.bar{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:680;letter-spacing:-.02em;
+  font-size:1.06rem;color:var(--ink);text-decoration:none}
+.brand .badge{width:30px;height:30px;border-radius:9px;background:var(--brand);display:grid;place-items:center}
+.bar nav{margin-left:auto;display:flex;align-items:center;gap:6px}
+/* :not(.btn) matters -- .bar nav a is (0,2,1) and would otherwise beat .btn and
+   .btn.small, taking over the pill's colour, padding, radius and hover. */
+.bar nav a:not(.btn){color:var(--muted);text-decoration:none;font-size:.94rem;padding:8px 12px;border-radius:9px}
+.bar nav a:not(.btn):hover{color:var(--ink);background:var(--tint)}
+@media (max-width:640px){.bar nav .hide-sm{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--brand);color:var(--on-brand);
+  text-decoration:none;font-weight:620;padding:13px 22px;border-radius:999px;border:1px solid transparent;
+  transition:transform .12s ease,filter .12s ease}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn.small{padding:9px 16px;font-size:.92rem}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:var(--panel)}
+
+/* hero */
+.hero{padding:clamp(48px,8vw,104px) 0 clamp(40px,6vw,72px)}
+.hero-grid{display:grid;gap:clamp(32px,5vw,64px);grid-template-columns:1fr;align-items:center}
+@media (min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr}}
+.hero h1{margin-bottom:18px}
+.hero .lede{margin-bottom:28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cta-note{font-size:.9rem;color:var(--muted);margin-top:14px}
+.hero-shot{justify-self:center}
+
+/* phone frame */
+.phone{width:min(272px,70vw);padding:9px;border-radius:40px;background:var(--bezel);
+  box-shadow:var(--shadow),0 0 0 1px rgb(255 255 255/.06) inset}
+/* No aspect-ratio here on purpose: every img carries the real PNG's width and
+   height from the manifest, so the ratio comes per image and a shot from a
+   differently-shaped device renders correctly instead of being squashed. */
+.phone img{border-radius:32px;background:var(--panel)}
+/* Windows high contrast replaces every background with the system Canvas and
+   drops box-shadow entirely -- and those two are the only things the bezel is
+   made of, so all eight shots floated there exactly as they did in dark mode
+   before --bezel. An outline survives the forced palette and costs no layout. */
+@media (forced-colors:active){
+  .phone{outline:2px solid CanvasText;outline-offset:-2px}
+  /* The mark is a white pin on a brand tile. Forced colours takes the tile
+     away and the pin is white on white, leaving only the tick floating beside
+     the wordmark. A logo is the case forced-color-adjust exists for. */
+  .badge{forced-color-adjust:none}
+}
+.shot{display:flex;flex-direction:column;align-items:center;gap:14px;margin:0}
+.shot figcaption{font-size:.9rem;color:var(--muted);text-align:center;max-width:30ch}
+.pair{display:flex;gap:clamp(14px,3vw,28px);justify-content:center;flex-wrap:wrap}
+.pair .phone{width:min(228px,58vw)}
+.pair .shot{max-width:min(228px,58vw)}
+/* .row-grid goes two-column at 900, but the shot column is not wide enough for
+   two 228px phones until 1080, so the duo stacked into a 1073px tower beside a
+   350px text block. 20.5vw is the widest that fits two-up across the whole band
+   (404px column at 900) and hands over to 228px at 1080. */
+@media (min-width:900px) and (max-width:1079px){
+  .pair .phone{width:min(228px,20.5vw)}
+  .pair .shot{max-width:min(228px,20.5vw)}
+}
+
+/* claims strip */
+.claims{border-block:1px solid var(--line);background:var(--panel)}
+.claims ul{list-style:none;margin:0;padding:26px 0;display:grid;gap:20px;grid-template-columns:1fr}
+@media (min-width:760px){.claims ul{grid-template-columns:repeat(3,1fr)}}
+.claims li{display:flex;gap:12px;align-items:flex-start}
+.claims strong{display:block;letter-spacing:-.01em}
+.claims span{color:var(--muted);font-size:.94rem}
+.claims svg{flex:none;margin-top:2px;color:var(--brand)}
+
+/* alternating feature rows */
+.row{padding:clamp(56px,8vw,104px) 0;border-bottom:1px solid var(--line)}
+.row-grid{display:grid;gap:clamp(32px,5vw,72px);grid-template-columns:1fr;align-items:center}
+@media (min-width:900px){
+  .row-grid{grid-template-columns:1fr 1fr}
+  .row.flip .row-grid > :first-child{order:2}
+}
+.row h2{margin:12px 0 16px}
+.row .lede{margin-bottom:22px}
+.points{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.points li{display:flex;gap:11px;align-items:flex-start;color:var(--muted)}
+.points li strong{color:var(--ink);font-weight:620}
+.points svg{flex:none;margin-top:5px;color:var(--brand)}
+
+/* parse examples */
+.parse{margin:22px 0 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+.parse div{display:grid;grid-template-columns:1fr;gap:4px;padding:13px 16px}
+.parse div + div{border-top:1px solid var(--line)}
+@media (min-width:520px){.parse div{grid-template-columns:1.1fr 1fr;gap:16px;align-items:baseline}}
+.parse code{font:600 .92rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+.parse span{color:var(--muted);font-size:.92rem}
+
+/* feature grid */
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));margin-top:36px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card h3{margin-bottom:6px}
+.card p{color:var(--muted);font-size:.95rem}
+.card .ico{width:34px;height:34px;border-radius:10px;background:var(--tint);color:var(--brand);
+  display:grid;place-items:center;margin-bottom:13px}
+
+/* privacy band */
+.band{padding:clamp(56px,8vw,104px) 0;border-bottom:1px solid var(--line)}
+.band .inner{background:var(--panel);border:1px solid var(--line);border-radius:24px;
+  padding:clamp(28px,5vw,52px)}
+.band h2{margin-bottom:16px}
+
+/* faq */
+.faq{padding:clamp(56px,8vw,104px) 0}
+.faq .items{margin-top:28px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 40px 18px 0;font-weight:620;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:26px;width:9px;height:9px;
+  border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);
+  transition:transform .2s}
+details[open] summary::after{transform:rotate(225deg)}
+details p{padding:0 0 20px;color:var(--muted);max-width:70ch}
+
+/* closing cta */
+.close{padding:clamp(60px,9vw,116px) 0;text-align:center;border-top:1px solid var(--line)}
+.close h2{margin-bottom:14px}
+.close .lede{margin:0 auto 28px}
+.close .cta{justify-content:center}
+
+footer{border-top:1px solid var(--line);padding:34px 0 56px;color:var(--muted);font-size:.92rem}
+.foot{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--ink);text-decoration:underline}
+/* Only push the tagline right while the footer is still one line. It wraps at
+   760px, and below that margin-left:auto strands it against the right edge. */
+@media (min-width:760px){.foot .spacer{margin-left:auto}}
+
+/* article pages (privacy) */
+.doc{max-width:720px;margin:0 auto;padding:56px 24px 96px}
+.doc h1{font-size:clamp(2rem,5vw,2.6rem);margin-bottom:10px}
+.doc h2{font-size:1.22rem;margin:38px 0 8px}
+.doc p,.doc li{color:var(--ink)}
+.doc ul{padding-left:20px}
+.doc li{margin:6px 0}
+.doc code{font:600 .9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+/* Hiding is opt-in: only the head script adds .js-reveal, so a page without
+   JavaScript -- or with reduced motion asked for -- never hides anything.
+   The reveal moves but never fades: text mid-fade is text you cannot read, and
+   a fast scroll always outruns the transition. Rising type is legible the whole
+   way, so the motion can never delay reading. */
+.js-reveal .reveal{transform:translateY(16px)}
+.js-reveal .reveal.in{transform:none;transition:transform .32s cubic-bezier(.2,.7,.3,1)}
+@media (prefers-reduced-motion:reduce){.btn:hover{transform:none}}
+</style>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/peggy/"><span class="badge"><svg width="19" height="19" viewBox="0 0 108 108" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M35.6 56.1a22 22 0 1 1 36.8 0L54 84Z" fill="#fff"/><path d="m42 45 8 8 16-16" fill="none" stroke="#4f5fd6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Peggy</a>
+    <nav>
+      <a class="hide-sm" href="/peggy/#features">Features</a>
+      <a class="hide-sm" href="/peggy/#privacy">Privacy</a>
+      <a class="btn small" href="https://play.google.com/apps/testing/com.peggy.app">Get Peggy</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="doc"><h1>Peggy privacy policy</h1>
+<p>Effective 2026-09-02. Applies to the Peggy Android and desktop apps published by Brandon Harris.</p>
+<h2>The short version</h2>
+<p>Peggy keeps your data on your device. It has no account system, no analytics, no advertising, and no server of its own. The only time your data leaves your device is when <strong>you</strong> turn on an AI feature and choose where it goes.</p>
+<h2>What Peggy stores</h2>
+<p>Tasks, events, notes, tags, settings, and (if you use Ask) your conversations. All of it is stored in a database on your device. Uninstalling Peggy deletes it. You can export a copy at any time from Settings → Data, and delete everything from the same place.</p>
+<h2>Android backup</h2>
+<p>Android may include Peggy's database in the device backup to your own Google account if you have device backup enabled. Peggy excludes its settings file, including any AI key, from that backup. You control device backup in your Android settings.</p>
+<h2>AI features (optional, off by default)</h2>
+<p>If you enable an AI provider in Settings → Parsing &amp; AI, Peggy sends text to that provider:</p>
+<ul><li><strong>Capture parsing and Improve</strong> send the text of the item being parsed or improved.</li><li><strong>Ask</strong> sends your question, the conversation so far, and a summary of your tasks, events, and notes so the model can answer about them.</li></ul>
+<p>Where it goes depends on your choice:</p>
+<ul><li><strong>Ollama</strong> on your own computer or network: nothing leaves your network.</li><li><strong>Anthropic</strong> or <strong>OpenAI</strong>: their API, under their privacy policies, using your own API key.</li><li><strong>A custom endpoint</strong> you configure.</li><li><strong>Peggy Pro</strong> (when available): Peggy's relay service forwards requests to a model provider with Peggy's own key. The relay does not store the content of your requests; it keeps a count of requests per subscription for quota purposes.</li></ul>
+<p>Your API key is stored on your device only, encrypted with the device keystore on Android, and is never included in exports or backups.</p>
+<p>You can report an AI response you find inappropriate from the Ask screen; the report contains only the text you choose to include.</p>
+<h2>Purchases</h2>
+<p>Peggy Pro is sold through Google Play. Google processes the payment; Peggy receives a purchase token to unlock features and never sees your payment details.</p>
+<h2>Permissions</h2>
+<ul><li>Notifications and exact alarms: to ring reminders at the time you set.</li><li>Boot completed: to re-arm reminders after a restart.</li><li>Local network (Android 17+): only to reach an Ollama server you configured.</li><li>Microphone is not requested; voice capture uses your device's speech recognizer through its own interface.</li></ul>
+<h2>Children</h2>
+<p>Peggy is not directed at children under 13.</p>
+<h2>Changes</h2>
+<p>Changes to this policy are published with the app release notes and at this address.</p>
+<h2>Contact</h2>
+<p>Questions or deletion requests: bcharris713@gmail.com</p></div>
+</main>
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Brandon Harris</span>
+    <a href="/peggy/">Peggy</a>
+    <a href="/peggy/privacy/">Privacy</a>
+    <a href="https://play.google.com/apps/testing/com.peggy.app">Google&nbsp;Play</a>
+    <span class="spacer muted">Made on a phone that stays off the internet.</span>
+  </div>
+</footer>
+
+</body>
+</html>
