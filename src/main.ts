@@ -51,6 +51,62 @@ document.addEventListener('keydown', (event) => {
   menu.querySelector('summary')?.focus();
 });
 
+// ---------- §01 plate switchers: links to full-size plates become in-place switches ----------
+
+const plateStatus = one<HTMLElement>('#plate-status');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+for (const figure of all<HTMLElement>('[data-plate]')) {
+  const img = figure.querySelector<HTMLImageElement>('[data-plate-img]');
+  const caption = figure.querySelector<HTMLElement>('.plate__caption');
+  const triggers = all<HTMLAnchorElement>(`[data-plate-target="${figure.dataset.plate}"]`);
+  if (!img || !caption) continue;
+  let generation = 0; // rapid clicks: only the newest request may touch the plate
+
+  const show = async (trigger: HTMLAnchorElement): Promise<void> => {
+    const req = ++generation;
+    const { plateSrc = trigger.href, plateAlt = '', plateCaption = '' } = trigger.dataset;
+    const next = new Image();
+    next.src = plateSrc;
+    try {
+      await next.decode(); // the current plate stays on screen until the next one is fully decoded
+    } catch {
+      if (req === generation) plateStatus.textContent = 'That plate could not load. Still showing the previous one.';
+      return;
+    }
+    if (req !== generation) return;
+    // The box is fixed in CSS, so the swap is one paint and no layout.
+    img.removeAttribute('srcset'); // otherwise the first plate's srcset would keep winning over src
+    img.removeAttribute('sizes');
+    img.src = plateSrc;
+    img.alt = plateAlt;
+    caption.textContent = plateCaption;
+    for (const other of triggers) {
+      other.classList.toggle('is-active', other === trigger);
+      other.setAttribute('aria-pressed', String(other === trigger));
+    }
+    plateStatus.textContent = `Showing ${plateCaption}`;
+    if (!reducedMotion.matches) img.animate([{ opacity: 0.3 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
+  };
+
+  for (const trigger of triggers) {
+    trigger.setAttribute('role', 'button');
+    trigger.setAttribute('aria-pressed', String(trigger.classList.contains('is-active')));
+    trigger.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; // still a real link: open the plate in a new tab
+      event.preventDefault();
+      void show(trigger);
+    });
+    trigger.addEventListener('keydown', (event) => {
+      if (event.key !== ' ') return; // Enter already clicks a link; a button also answers to Space
+      event.preventDefault();
+      void show(trigger);
+    });
+    // Warm the cache on first hover so the click usually swaps at once.
+    trigger.addEventListener('pointerenter', () => { new Image().src = trigger.dataset.plateSrc ?? trigger.href; }, { once: true });
+  }
+}
+
 // ---------- Index filter: dim in place, never collapse, so nothing below moves ----------
 
 const rows = all<HTMLElement>('.row');

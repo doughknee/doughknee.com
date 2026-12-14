@@ -171,22 +171,58 @@
             <h3 id="p-aspectshift">AspectShift</h3>
             <a class="cta" href="https://aspectshift.doughknee.com" target="_blank" rel="noopener noreferrer">aspectshift.doughknee.com ↗&#xFE0E;</a>
           </header>
-          <figure class="plate">
-            <div class="bezel">
-              <img src="/media/aspectshift-1400.webp"
+          <!-- The stage is a fixed 16:9 box: the 1080×740 app and the 16:9 OBS packs swap inside it without moving anything.
+               Each specimen is a real link to its full plate; main.ts upgrades them to in-place switches. -->
+          <figure class="plate" data-plate="aspectshift">
+            <div class="stage">
+              <img data-plate-img src="/media/aspectshift-1400.webp"
                    srcset="/media/aspectshift-800.webp 800w, /media/aspectshift-1400.webp 1080w"
-                   sizes="(min-width: 1296px) 1080px, calc(100vw - 64px)"
-                   width="1080" height="740" loading="lazy" decoding="async"
+                   sizes="(min-width: 1296px) 892px, 75vw"
+                   width="1080" height="740" decoding="async"
                    alt="AspectShift's Quick Switch screen on Windows: a 3440×1440 monitor preview with 21:9 Native, 16:9 Centered and Readable Call modes, a global hotkey, and auto-switch rules for games and call apps.">
             </div>
-            <figcaption class="project__notes">
-              <span class="plate__caption">PL. 02 — AspectShift v1.7.0, Windows 11, live build.</span>
-              <div class="project__copy">
-                <p>Switches an ultrawide monitor cleanly between 21:9 and 16:9 for OBS, video calls, and fullscreen games — with zero OBS required, OLED Guard, Stream Deck support, and automatic window snap-back.</p>
-                <a class="sublink" href="https://github.com/doughknee/aspectshift-releases" target="_blank" rel="noopener noreferrer">GitHub Releases ↗&#xFE0E;</a>
-              </div>
-            </figcaption>
+            <div class="specimens" role="group" aria-label="AspectShift plates">
+              <a class="specimen is-active" href="/media/aspectshift-1400.webp" data-plate-target="aspectshift"
+                 data-plate-src="/media/aspectshift-1400.webp"
+                 data-plate-caption="PL. 02A — Quick Switch app (v1.7.0), Windows 11 live build."
+                 data-plate-alt="AspectShift's Quick Switch screen on Windows: a 3440×1440 monitor preview with 21:9 Native, 16:9 Centered and Readable Call modes, a global hotkey, and auto-switch rules for games and call apps.">
+                <span class="specimen__thumb specimen__thumb--app"><img src="/media/aspectshift-thumb-app.webp" width="320" height="219" decoding="async" alt=""></span>
+                <span class="specimen__label"><span class="specimen__no">01</span> Quick Switch</span>
+              </a>
+              <a class="specimen" href="/media/aspectshift-broadcast-1400.webp" data-plate-target="aspectshift"
+                 data-plate-src="/media/aspectshift-broadcast-1400.webp"
+                 data-plate-caption="PL. 02B — Broadcast Terminal OBS pack (standby, privacy lock &amp; 21:9 switch)."
+                 data-plate-alt="The Broadcast Terminal OBS pack, four dark scenes: an Operator Away standby screen, a Picture Muted privacy lock, a desktop layout with a live camera frame, and a 21:9 ultrawide switch card.">
+                <span class="specimen__thumb"><img src="/media/aspectshift-thumb-broadcast.webp" width="320" height="180" decoding="async" alt=""></span>
+                <span class="specimen__label"><span class="specimen__no">02</span> Broadcast Terminal</span>
+              </a>
+              <a class="specimen" href="/media/aspectshift-sideb-1400.webp" data-plate-target="aspectshift"
+                 data-plate-src="/media/aspectshift-sideb-1400.webp"
+                 data-plate-caption="PL. 02C — Side B OBS pack (warm cream &amp; terracotta intermission kit)."
+                 data-plate-alt="The Side B OBS pack in cream, plum, terracotta and mustard stripes: a Flipping Sides intermission screen, a Private Session privacy screen, a desktop layout with a camera frame, and a 21:9 wide card.">
+                <span class="specimen__thumb"><img src="/media/aspectshift-thumb-sideb.webp" width="320" height="180" decoding="async" alt=""></span>
+                <span class="specimen__label"><span class="specimen__no">03</span> Side B</span>
+              </a>
+              <a class="specimen" href="/media/aspectshift-fatal-1400.webp" data-plate-target="aspectshift"
+                 data-plate-src="/media/aspectshift-fatal-1400.webp"
+                 data-plate-caption="PL. 02D — Fatal Error OBS pack (cobalt BSOD standby &amp; privacy screens)."
+                 data-plate-alt="The Fatal Error OBS pack in cobalt blue-screen style: a User Not Found standby screen, a Display Access Denied privacy screen, a desktop layout with a camera frame, and a 21:9 ultrawide switch card.">
+                <span class="specimen__thumb"><img src="/media/aspectshift-thumb-fatal.webp" width="320" height="180" decoding="async" alt=""></span>
+                <span class="specimen__label"><span class="specimen__no">04</span> Fatal Error</span>
+              </a>
+            </div>
+            <figcaption class="plate__caption">PL. 02A — Quick Switch app (v1.7.0), Windows 11 live build.</figcaption>
           </figure>
+          <div class="project__copy">
+            <p>Switches an ultrawide monitor cleanly between 21:9 and 16:9 for OBS, video calls, and fullscreen games — with zero OBS required, OLED Guard, Stream Deck support, and automatic window snap-back.</p>
+            <a class="sublink" href="https://github.com/doughknee/aspectshift-releases" target="_blank" rel="noopener noreferrer">GitHub Releases ↗&#xFE0E;</a>
+          </div>
+          <dl class="specs">
+            <div><dt class="meta">Stack</dt><dd>C#&nbsp;· Win32&nbsp;· Native Tray</dd></div>
+            <div><dt class="meta">Modes</dt><dd>21:9 ↔&#xFE0E; 16:9&nbsp;· Zero&#8209;OBS&nbsp;· OLED Guard</dd></div>
+            <div><dt class="meta">Control</dt><dd>Global Hotkey&nbsp;· Stream Deck</dd></div>
+            <div><dt class="meta">Release</dt><dd>v1.7.0&nbsp;· 7 OBS Theme Packs</dd></div>
+          </dl>
         </div>
       </article>
 
@@ -204,19 +240,56 @@
             <img src="/media/scrollr-1400.webp"
                  srcset="/media/scrollr-800.webp 800w, /media/scrollr-1400.webp 1400w"
                  sizes="(min-width: 1400px) 1400px, (min-width: 566px) 100vw, 566px"
-                 width="1400" height="238" loading="lazy" decoding="async"
+                 width="1400" height="238" decoding="async"
                  alt="The Scrollr ticker pinned as three rows: live NCAAF and NFL scores, then a GitHub feed of pull requests, with a local clock on the right.">
           </div>
-          <figcaption class="wrap">
-            <div class="project__notes">
-              <span class="plate__caption">PL. 03 — Scrollr ticker bar, dark theme, actual desktop capture.</span>
-              <div class="project__copy">
-                <p>Pins live sports scores, stocks, crypto, and custom feeds along the edge of your screen so you stop alt-tabbing mid-work.</p>
-                <a class="sublink" href="https://github.com/doughknee/myscrollr" target="_blank" rel="noopener noreferrer">Source on GitHub ↗&#xFE0E;</a>
-              </div>
-            </div>
-          </figcaption>
+          <figcaption class="wrap"><span class="plate__caption">PL. 03A — Scrollr ticker bar, dark theme, actual desktop capture.</span></figcaption>
         </figure>
+        <div class="wrap">
+          <!-- All three app screens visible at once: no tabs, no script. Each opens its full-size capture. -->
+          <ul class="filmstrip">
+            <li>
+              <figure class="plate">
+                <a href="/media/scrollr-sports-960.webp" target="_blank" rel="noopener">
+                  <img src="/media/scrollr-sports-960.webp" width="960" height="572" loading="eager" decoding="async"
+                       alt="The Scrollr desktop app on its Sports source: MLB and NHL scoreboards in a dark two-column grid beside a sidebar of sources.">
+                  <span class="sr-only">(opens the full-size capture)</span>
+                </a>
+                <figcaption>PL. 03B — Live Sports workspace (MLB &amp; NHL scores, dark mode).</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="plate">
+                <a href="/media/scrollr-catalog-960.webp" target="_blank" rel="noopener">
+                  <img src="/media/scrollr-catalog-960.webp" width="960" height="572" loading="eager" decoding="async"
+                       alt="Scrollr's source catalog: cards for Finance, Sports, Fantasy, News, Clock, Timer, Weather and System Monitor, each marked Added.">
+                  <span class="sr-only">(opens the full-size capture)</span>
+                </a>
+                <figcaption>PL. 03C — Source catalog (Finance, Sports, Fantasy, News, Weather &amp; System Monitor).</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="plate">
+                <a href="/media/scrollr-settings-960.webp" target="_blank" rel="noopener">
+                  <img src="/media/scrollr-settings-960.webp" width="960" height="572" loading="eager" decoding="async"
+                       alt="Scrollr's settings screen: the Tokyo Night theme, color mode, display size, font weight, window behaviour and in-app keyboard shortcuts.">
+                  <span class="sr-only">(opens the full-size capture)</span>
+                </a>
+                <figcaption>PL. 03D — Tokyo Night theme, display scale &amp; keyboard shortcuts.</figcaption>
+              </figure>
+            </li>
+          </ul>
+          <div class="project__copy">
+            <p>Pins live sports scores, stocks, crypto, and custom feeds along the edge of your screen so you stop alt-tabbing mid-work.</p>
+            <a class="sublink" href="https://github.com/doughknee/myscrollr" target="_blank" rel="noopener noreferrer">Source on GitHub ↗&#xFE0E;</a>
+          </div>
+          <dl class="specs">
+            <div><dt class="meta">Stack</dt><dd>TypeScript&nbsp;· React&nbsp;· Desktop App</dd></div>
+            <div><dt class="meta">Feeds</dt><dd>Sports&nbsp;· Stocks&nbsp;· Crypto&nbsp;· GitHub</dd></div>
+            <div><dt class="meta">Themes</dt><dd>Light&nbsp;· Dark&nbsp;· Tokyo Night</dd></div>
+            <div><dt class="meta">Status</dt><dd>Open Source&nbsp;· Active Product</dd></div>
+          </dl>
+        </div>
       </article>
 
       <!-- 03 RelentNet: studio editorial split -->
@@ -228,31 +301,62 @@
             <a class="cta" href="https://relentnet.com" target="_blank" rel="noopener noreferrer">relentnet.com ↗&#xFE0E;</a>
           </header>
           <div class="studio">
-            <figure class="plate">
-              <img src="/media/relentnet-1400.webp"
-                   srcset="/media/relentnet-800.webp 800w, /media/relentnet-1400.webp 1400w"
-                   sizes="(min-width: 1296px) 706px, (min-width: 900px) 58vw, calc(100vw - 40px)"
-                   width="1400" height="875" loading="lazy" decoding="async"
-                   alt="The Cambridge Building Group homepage built by RelentNet: a gear logo, the headline Building Nashville's Future, and stats for years of experience and projects completed.">
-              <figcaption>PL. 04 — RelentNet client showcase · Cambridge Building Group, Nashville TN.</figcaption>
+            <!-- A fixed 16:10 frame driven by the casebook rows beside it (same link-to-switch upgrade as AspectShift). -->
+            <figure class="plate" data-plate="relentnet">
+              <img data-plate-img src="/media/relentnet-home-1400.webp"
+                   width="1400" height="875" decoding="async"
+                   alt="The relentnet.com homepage: the headline Your business has outgrown its tools. We fix that., a Book a Call button, and a portrait of founder Brandon Harris.">
+              <figcaption class="plate__caption">PL. 04A — RelentNet studio site · Nashville, TN (10,000+ admin hours automated).</figcaption>
             </figure>
             <div class="studio__brief">
-              <span class="mark-tile"><img src="/media/relentnet-mark.svg" width="40" height="41" loading="lazy" decoding="async" alt="RelentNet logo"></span>
+              <span class="mark-tile"><img src="/media/relentnet-mark.svg" width="40" height="41" decoding="async" alt="RelentNet logo"></span>
               <p>My Nashville studio for workflow diagnostics, white-glove websites, and custom software for small businesses. I handle everything from design and code to hosting and long-term stewardship.</p>
               <div class="clients">
-                <p class="meta" id="clients-label">Shipped client builds</p>
-                <ul aria-labelledby="clients-label">
-                  <li>Cambridge Building Group</li>
-                  <li>Home Court Tennis</li>
-                  <li>Gluth Wright</li>
-                  <li>StarKids</li>
-                </ul>
+                <p class="meta" id="casebook-label">Studio casebook</p>
+                <div class="casebook" role="group" aria-labelledby="casebook-label">
+                  <a class="case is-active" href="/media/relentnet-home-1400.webp" data-plate-target="relentnet"
+                     data-plate-src="/media/relentnet-home-1400.webp"
+                     data-plate-caption="PL. 04A — RelentNet studio site · Nashville, TN (10,000+ admin hours automated)."
+                     data-plate-alt="The relentnet.com homepage: the headline Your business has outgrown its tools. We fix that., a Book a Call button, and a portrait of founder Brandon Harris.">
+                    <span class="case__no">01</span>
+                    <span class="case__text"><span>RelentNet Studio</span><span class="case__note">relentnet.com</span></span>
+                  </a>
+                  <a class="case" href="/media/relentnet-1400.webp" data-plate-target="relentnet"
+                     data-plate-src="/media/relentnet-1400.webp"
+                     data-plate-caption="PL. 04B — Cambridge Building Group · commercial construction hero, Nashville TN."
+                     data-plate-alt="The Cambridge Building Group homepage built by RelentNet: a gear logo, the headline Building Nashville's Future, and stats for years of experience and projects completed.">
+                    <span class="case__no">02</span>
+                    <span class="case__text"><span>Cambridge Building Group</span><span class="case__note">Homepage</span></span>
+                  </a>
+                  <a class="case" href="/media/relentnet-services-1400.webp" data-plate-target="relentnet"
+                     data-plate-src="/media/relentnet-services-1400.webp"
+                     data-plate-caption="PL. 04C — Cambridge Building Group · service architecture &amp; commercial markets."
+                     data-plate-alt="Cambridge Building Group's Services Provided page: cards for commercial, hospitality, industrial, multifamily, residential and pre-engineered metal construction.">
+                    <span class="case__no">03</span>
+                    <span class="case__text"><span>Cambridge Building Group</span><span class="case__note">Services</span></span>
+                  </a>
+                  <a class="case" href="/media/relentnet-record-1400.webp" data-plate-target="relentnet"
+                     data-plate-src="/media/relentnet-record-1400.webp"
+                     data-plate-caption="PL. 04D — Cambridge Building Group · decade timeline &amp; licensing milestones."
+                     data-plate-alt="Cambridge Building Group's Building Blocks timeline: company founded in 2015, the Nashville Shores project and tornado recovery in 2020, an unlimited license in 2023, and leadership expansion in 2025.">
+                    <span class="case__no">04</span>
+                    <span class="case__text"><span>Cambridge Building Group</span><span class="case__note">Track Record</span></span>
+                  </a>
+                </div>
+                <p class="casebook__also">Also built: Home Court Tennis, Gluth Wright, StarKids</p>
               </div>
               <a class="btn" href="https://relentnet.com" target="_blank" rel="noopener noreferrer">Visit RelentNet ↗&#xFE0E;</a>
             </div>
           </div>
+          <dl class="specs">
+            <div><dt class="meta">Focus</dt><dd>Workflow Diagnostics&nbsp;· Custom Software</dd></div>
+            <div><dt class="meta">Scope</dt><dd>Design&nbsp;· Build&nbsp;· Hosting&nbsp;· Stewardship</dd></div>
+            <div><dt class="meta">Proof</dt><dd>10,000+ Hrs Automated&nbsp;· 99.99% Uptime</dd></div>
+            <div><dt class="meta">Based</dt><dd>Nashville, TN&nbsp;· Since 2022</dd></div>
+          </dl>
         </div>
       </article>
+      <p class="sr-only" id="plate-status" role="status"></p>
     </section>
 
     <!-- §02 Sound & Picture -->

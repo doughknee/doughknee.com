@@ -226,16 +226,7 @@ figcaption,
   letter-spacing: 0.02em;
   color: var(--muted);
 }
-figcaption.project__notes,
-figcaption.wrap {
-  font-family: var(--sans);
-  font-size: 16px;
-  line-height: 1.6;
-  letter-spacing: 0;
-  color: var(--ink);
-}
-figcaption.wrap { margin-top: 0; }
-.project__notes .plate__caption { margin-top: 0; }
+figcaption.wrap { margin-top: 0; } /* the full-bleed ticker's caption: the inner .plate__caption carries the gap */
 
 /* ---------- Controls ---------- */
 
@@ -524,26 +515,98 @@ html:not(.js) .theme-toggle { visibility: hidden; }
   .project__head .cta { grid-column: 2; grid-row: 1 / span 2; align-self: end; align-items: end; }
 }
 
-.bezel {
-  display: grid;
-  grid-template-columns: minmax(0, 1080px);
-  justify-content: center;
-  padding: 12px;
-  background: var(--bezel);
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
-}
-.bezel img { border-color: var(--screen-line); }
-@media (min-width: 768px) { .bezel { padding: 32px; } }
-@media (min-width: 1100px) { .bezel { padding: 48px; } }
-
-.project__notes { display: grid; gap: 12px 32px; margin-top: 16px; }
-.project__notes figcaption { margin-top: 0; }
+.project__copy { margin-top: 24px; }
 .project__copy p, .studio__brief > p { max-width: 60ch; font-size: 18px; }
 .project__copy .sublink { margin-top: 4px; }
-@media (min-width: 768px) {
-  .project__notes { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: 20px; }
+
+/* Switchable plates reserve their tallest caption (two lines; three on very narrow phones), so a swap moves nothing below. */
+[data-plate] .plate__caption { min-height: 36px; }
+@media (max-width: 389.98px) { [data-plate] .plate__caption { min-height: 54px; } }
+
+/* AspectShift: a fixed 16:9 ink stage. The image is out of flow, so a 1080×740 app capture and a 16:9 OBS pack
+   both sit whole inside the same box and the box never changes size. */
+.stage {
+  --pad: 8px;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--bezel);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
 }
+.stage img {
+  position: absolute;
+  inset: var(--pad);
+  width: calc(100% - 2 * var(--pad));
+  height: calc(100% - 2 * var(--pad));
+  object-fit: contain;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+@media (min-width: 768px) { .stage { --pad: 24px; } }
+@media (min-width: 1100px) { .stage { --pad: 32px; } }
+
+/* Contact sheet: the active plate gets a registration bar and a solid frame. Both recolour space that is always
+   there, so choosing a plate changes no geometry. */
+.specimens {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+  margin-top: 12px;
+}
+.specimen {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 2px solid transparent;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: border-color 120ms var(--ease);
+}
+.specimen__thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: var(--bezel);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  transition: border-color 120ms var(--ease);
+}
+.specimen img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+.specimen__thumb--app img { object-fit: contain; }
+.specimen__no { color: var(--muted); }
+.specimen.is-active { border-top-color: var(--accent); }
+.specimen.is-active .specimen__thumb { border-color: var(--ink); }
+@media (min-width: 640px) {
+  .specimens { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+}
+@media (min-width: 1100px) { .specimens { gap: 24px; } }
+
+/* Colophon strip: the same four mono facts under every project. */
+.specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+.specs div { padding-top: 12px; border-top: 1px solid var(--line-strong); }
+.specs dd { margin-top: 4px; font-family: var(--mono); font-size: 14px; line-height: 1.4; text-wrap: balance; }
+@media (min-width: 900px) {
+  .specs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+}
+@media (min-width: 1100px) { .specs { gap: 32px; } }
 
 /* Scrollr: a real pinned ticker, edge to edge. On phones it keeps its height and runs off the right edge. */
 .ticker {
@@ -563,7 +626,18 @@ html:not(.js) .theme-toggle { visibility: hidden; }
   border-radius: 0;
 }
 
+/* Scrollr filmstrip: the three app screens, always all visible. */
+.filmstrip { display: grid; gap: 24px; margin-top: 24px; }
+.filmstrip a { display: block; cursor: zoom-in; }
+.filmstrip img { background: var(--bezel); transition: border-color 120ms var(--ease); }
+@media (min-width: 640px) {
+  .filmstrip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) { .filmstrip { gap: 32px; margin-top: 32px; } }
+
+/* RelentNet: a fixed 16:10 frame, so every casebook plate lands in the same box. */
 .studio { display: grid; gap: 32px; }
+.studio .plate img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; }
 .studio__brief { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
 .mark-tile {
   display: grid;
@@ -576,14 +650,39 @@ html:not(.js) .theme-toggle { visibility: hidden; }
 }
 .clients { align-self: stretch; }
 .clients .meta { margin-bottom: 8px; }
-.clients li {
-  padding-block: 12px;
+.casebook { container-type: inline-size; border-bottom: 1px solid var(--line); }
+.case {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: baseline;
+  align-content: center;
+  gap: 0 12px;
+  min-height: 48px;
+  padding: 12px;
   border-top: 1px solid var(--line);
+  box-shadow: inset 2px 0 0 transparent; /* the registration bar's slot: painted, never laid out */
   font-family: var(--mono);
   font-size: 14px;
   line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 120ms var(--ease), box-shadow 120ms var(--ease);
 }
-.clients li:last-child { border-bottom: 1px solid var(--line); }
+/* Title over note; once the longest row fits on one line, every row switches together so they stay the same height. */
+.case__text { display: grid; }
+@container (min-width: 368px) {
+  .case__text { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+}
+.case__no, .case__note { color: var(--muted); }
+.case__note { font-size: 12px; }
+.case.is-active { background: var(--surface); box-shadow: inset 2px 0 0 var(--accent); }
+.casebook__also {
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
 @media (min-width: 900px) {
   .studio { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr); gap: 48px; align-items: start; }
 }
@@ -945,6 +1044,9 @@ html:not(.js) .filters { display: none; }
     text-decoration-color: currentColor;
   }
   .nav a:hover, .drawer a:hover { color: var(--accent); }
+  .specimen:not(.is-active):hover { border-top-color: var(--line-strong); }
+  .specimen:hover .specimen__thumb, .filmstrip a:hover img { border-color: var(--ink); }
+  .case:hover { background: var(--surface); }
   .frame:hover .frame__title { color: var(--accent); }
   .filter:hover { border-bottom-color: var(--line-strong); }
   .row:not(.is-dimmed) a:hover .row__name,
