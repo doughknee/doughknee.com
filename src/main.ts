@@ -11,7 +11,7 @@ const all = <T extends Element>(selector: string): T[] => [...document.querySele
 // ---------- Theme ----------
 
 const themeToggle = one<HTMLButtonElement>('.theme-toggle');
-const themeColor = one<HTMLMetaElement>('meta[name="theme-color"]');
+const themeColor = one<HTMLMetaElement>('#theme-color-meta');
 
 function syncTheme(): void {
   const dark = root.dataset.theme === 'dark';
@@ -82,11 +82,12 @@ const release = one<HTMLElement>('.release');
 const sleeve = one<HTMLButtonElement>('.sleeve-trigger');
 const seek = one<HTMLInputElement>('.preview__seek');
 const live = one<HTMLElement>('#preview-status');
+const errorDisplay = one<HTMLElement>('#preview-error');
 const toggles = all<HTMLButtonElement>('[data-preview-toggle]');
 const elapsed = all<HTMLElement>('[data-elapsed]');
 const labelled = toggles.filter((button) => button !== sleeve); // the sleeve keeps its long label + aria-pressed
 const miniPlayer = one<HTMLElement>('.np');
-const sayHi = one<HTMLAnchorElement>('.say-hi');
+let hadLoadError = false;
 
 const clock = (seconds: number): string => `0:${String(Math.floor(seconds)).padStart(2, '0')}`;
 
@@ -100,8 +101,8 @@ function syncPlayer(): void {
   root.classList.toggle('is-playing', playing);
   // Playing, or paused part-way through: keep the record out and the top-bar mini player visible.
   root.classList.toggle('is-preview-active', active);
-  // The mini player is about to hide: hand keyboard focus to its neighbour instead of losing it.
-  if (!active && miniPlayer.contains(document.activeElement)) sayHi.focus({ preventScroll: true });
+  // The mini player is about to hide: hand keyboard focus to the continuously visible theme toggle.
+  if (!active && miniPlayer.contains(document.activeElement)) themeToggle.focus({ preventScroll: true });
   release.style.setProperty('--progress', String(Math.min(audio.currentTime / length, 1)));
 
   sleeve.setAttribute('aria-pressed', String(playing));
@@ -116,11 +117,19 @@ function togglePlayback(): void {
     audio.pause();
     return;
   }
+  errorDisplay.textContent = '';
+  // Retry cleanly only on explicit user gesture after a prior load error (never inside the error listener).
+  if (hadLoadError || audio.error) {
+    hadLoadError = false;
+    audio.load();
+  }
   // play() is called synchronously inside the click so iOS Safari counts it as a user gesture.
   audio.play().catch((error: unknown) => {
     // AbortError only means pause() won the race, and a broken file reports through the 'error' event below.
     if (error instanceof DOMException && error.name === 'NotAllowedError') {
-      live.textContent = 'Playback was blocked. Press play again to hear the preview.';
+      const msg = 'Playback was blocked. Press play again to hear the preview.';
+      live.textContent = msg;
+      errorDisplay.textContent = msg;
     }
     syncPlayer();
   });
@@ -144,6 +153,8 @@ seek.addEventListener('keydown', (event) => {
 
 for (const type of ['play', 'pause', 'timeupdate', 'seeked', 'loadedmetadata', 'emptied']) audio.addEventListener(type, syncPlayer);
 audio.addEventListener('play', () => {
+  hadLoadError = false;
+  errorDisplay.textContent = '';
   live.textContent = 'Playing 20-second preview of Not Going Anywhere.';
 });
 audio.addEventListener('pause', () => {
@@ -155,8 +166,10 @@ audio.addEventListener('ended', () => {
   syncPlayer();
 });
 audio.addEventListener('error', () => {
-  audio.load(); // clear the failed state: back to 0:00, mini player hidden, next press tries again (preload="none", so no refetch yet)
-  live.textContent = 'The preview could not load. The full EP is on Spotify and Apple Music.';
+  hadLoadError = true;
+  const msg = 'The preview could not load. The full EP is on Spotify and Apple Music.';
+  live.textContent = msg;
+  errorDisplay.textContent = msg;
   syncPlayer();
 });
 

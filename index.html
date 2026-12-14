@@ -6,7 +6,9 @@
   <title>Brandon Harris (doughknee) — apps, studio work, videos &amp; music from Nashville</title>
   <meta name="description" content="Brandon Harris builds native desktop apps and web software, runs the Nashville studio RelentNet, makes home-tech videos on Uptime, and releases music as doughknee.">
   <meta name="author" content="Brandon Harris">
-  <meta name="theme-color" content="#F6F3EC">
+  <meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" id="theme-color-meta" content="#F6F3EC">
   <link rel="canonical" href="https://doughknee.com/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
@@ -34,6 +36,8 @@
       }
       root.dataset.theme = theme;
       root.classList.add('js');
+      var tc = document.getElementById('theme-color-meta');
+      if (tc) tc.setAttribute('content', theme === 'dark' ? '#151412' : '#F6F3EC');
       // If the script file itself fails to load, drop back to the no-JS page (native audio, no dead controls).
       window.addEventListener('error', function (event) {
         if (event.target && event.target.tagName === 'SCRIPT') root.classList.remove('js');
@@ -56,14 +60,18 @@
     "jobTitle": "Software developer and founder of RelentNet",
     "description": "Builds native desktop apps and web software, runs the Nashville studio RelentNet, makes home-tech videos on Uptime, and releases music as doughknee.",
     "homeLocation": { "@type": "Place", "name": "Nashville, TN" },
-    "worksFor": { "@type": "Organization", "name": "RelentNet", "url": "https://relentnet.com" },
+    "worksFor": {
+      "@type": "Organization",
+      "name": "RelentNet",
+      "url": "https://relentnet.com",
+      "sameAs": ["https://github.com/RelentNet"]
+    },
     "sameAs": [
       "https://github.com/doughknee",
-      "https://github.com/RelentNet",
-      "https://relentnet.com",
       "https://www.youtube.com/@uptimeyt",
       "https://www.youtube.com/@donimacaroni",
-      "https://www.youtube.com/@doughkneemusic"
+      "https://www.youtube.com/@doughkneemusic",
+      "https://open.spotify.com/album/49JdT2cFaWPtE6YrMJqQeA"
     ]
   }
   </script>
@@ -123,8 +131,8 @@
       <div class="hero__grid">
         <div class="hero__copy">
           <p class="eyebrow">Brandon Harris · doughknee · Nashville, TN</p>
-          <h1>I love making pretty applications — <span class="accent-phrase">it's kind of a problem.</span></h1>
-          <p class="lede">I build native desktop apps and web software, run my Nashville studio RelentNet, make home-tech videos on Uptime, and release music as doughknee. Everything I make and do lives below.</p>
+          <h1>I love making pretty applications — <span class="accent-phrase">it’s kind of a problem.</span></h1>
+          <p class="lede">I build native desktop apps and web software, run my Nashville studio RelentNet, make home&#8209;tech videos on Uptime, and release music as doughknee. Everything&nbsp;I&nbsp;make and do lives below.</p>
           <ul class="quicklinks">
             <li><a href="https://github.com/doughknee" target="_blank" rel="noopener noreferrer">GitHub ↗&#xFE0E;</a></li>
             <li><a href="https://relentnet.com" target="_blank" rel="noopener noreferrer">RelentNet ↗&#xFE0E;</a></li>
@@ -171,13 +179,13 @@
                    width="1080" height="740" loading="lazy" decoding="async"
                    alt="AspectShift's Quick Switch screen on Windows: a 3440×1440 monitor preview with 21:9 Native, 16:9 Centered and Readable Call modes, a global hotkey, and auto-switch rules for games and call apps.">
             </div>
-            <div class="project__notes">
-              <figcaption>PL. 02 — AspectShift v1.7.0, Windows 11, live build.</figcaption>
+            <figcaption class="project__notes">
+              <span class="plate__caption">PL. 02 — AspectShift v1.7.0, Windows 11, live build.</span>
               <div class="project__copy">
                 <p>Switches an ultrawide monitor cleanly between 21:9 and 16:9 for OBS, video calls, and fullscreen games — with zero OBS required, OLED Guard, Stream Deck support, and automatic window snap-back.</p>
                 <a class="sublink" href="https://github.com/doughknee/aspectshift-releases" target="_blank" rel="noopener noreferrer">GitHub Releases ↗&#xFE0E;</a>
               </div>
-            </div>
+            </figcaption>
           </figure>
         </div>
       </article>
@@ -199,15 +207,15 @@
                  width="1400" height="238" loading="lazy" decoding="async"
                  alt="The Scrollr ticker pinned as three rows: live NCAAF and NFL scores, then a GitHub feed of pull requests, with a local clock on the right.">
           </div>
-          <div class="wrap">
+          <figcaption class="wrap">
             <div class="project__notes">
-              <figcaption>PL. 03 — Scrollr ticker bar, dark theme, actual desktop capture.</figcaption>
+              <span class="plate__caption">PL. 03 — Scrollr ticker bar, dark theme, actual desktop capture.</span>
               <div class="project__copy">
                 <p>Pins live sports scores, stocks, crypto, and custom feeds along the edge of your screen so you stop alt-tabbing mid-work.</p>
                 <a class="sublink" href="https://github.com/doughknee/myscrollr" target="_blank" rel="noopener noreferrer">Source on GitHub ↗&#xFE0E;</a>
               </div>
             </div>
-          </div>
+          </figcaption>
         </figure>
       </article>
 
@@ -295,6 +303,7 @@
                 <p class="preview__time"><span data-elapsed>0:00</span> / 0:20</p>
               </div>
               <input class="preview__seek" type="range" min="0" max="20" step="0.1" value="0" aria-label="Seek 20-second preview of Not Going Anywhere">
+              <p class="preview__error" id="preview-error" aria-hidden="true"></p>
               <p class="sr-only" id="preview-status" aria-live="polite"></p>
             </div>
 
@@ -325,26 +334,26 @@
           <ul class="sheet">
             <li>
               <a class="frame" href="https://www.youtube.com/watch?v=o73MFWOE1R4" target="_blank" rel="noopener noreferrer">
-                <img src="/media/uptime-wifi.webp" width="720" height="405" loading="lazy" decoding="async"
+                <img src="/media/uptime-wifi.webp" width="720" height="405" decoding="async"
                      alt="Brandon at a desk between a $30 Wi-Fi extender and a $200 mesh system, under the words Which one?">
                 <span class="frame__title">Wi-Fi Extender vs. Mesh: What Your Home Actually Needs</span>
-                <span class="frame__meta">PL. 06 · Dec 2026 · 9:35</span>
+                <span class="frame__meta">PL. 06 · Dec 2026 · 9:34</span>
               </a>
             </li>
             <li>
               <a class="frame" href="https://www.youtube.com/watch?v=bPcW2tD7ocA" target="_blank" rel="noopener noreferrer">
-                <img src="/media/uptime-tv.webp" width="720" height="405" loading="lazy" decoding="async"
+                <img src="/media/uptime-tv.webp" width="720" height="405" decoding="async"
                      alt="Brandon beside a TV showing Tracking Off, under the words 1-min fix!">
                 <span class="frame__title">How to Stop Your TV From Reporting What You Watch</span>
-                <span class="frame__meta">PL. 07 · Nov 2026 · 8:48</span>
+                <span class="frame__meta">PL. 07 · Nov 2026 · 8:47</span>
               </a>
             </li>
             <li>
               <a class="frame" href="https://www.youtube.com/watch?v=v5oXIBleh8E" target="_blank" rel="noopener noreferrer">
-                <img src="/media/uptime-router.webp" width="720" height="405" loading="lazy" decoding="async"
+                <img src="/media/uptime-router.webp" width="720" height="405" decoding="async"
                      alt="Brandon peeking over a desk between an $80 router and a $280 router, under the words Which one?">
                 <span class="frame__title">How Much Should You Spend on a Router?</span>
-                <span class="frame__meta">PL. 08 · Nov 2026 · 8:30</span>
+                <span class="frame__meta">PL. 08 · Nov 2026 · 8:29</span>
               </a>
             </li>
           </ul>
