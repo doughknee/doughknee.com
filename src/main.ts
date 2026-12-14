@@ -115,6 +115,99 @@ for (const figure of all<HTMLElement>('[data-plate]')) {
   }
 }
 
+// ---------- Plate lightbox: links to full-size plates open in one native <dialog> ----------
+// showModal() brings the focus trap and Escape for free. Without this script every tile is still a plain image link.
+
+const plateLinks = all<HTMLAnchorElement>('[data-lightbox-group]');
+let lightbox: HTMLDialogElement | undefined;
+let plates: HTMLAnchorElement[] = [];
+let plateIndex = 0;
+let plateOpener: HTMLAnchorElement | undefined;
+
+function buildLightbox(): HTMLDialogElement {
+  document.body.insertAdjacentHTML(
+    'beforeend',
+    `<dialog class="lightbox" id="plate-lightbox" aria-label="Plate viewer">
+      <div class="lightbox__panel">
+        <div class="lightbox__frame"><img class="lightbox__img" alt="" decoding="async"></div>
+        <div class="plate__caption lightbox__captions"><p class="lightbox__caption" aria-live="polite"></p></div>
+        <div class="lightbox__bar">
+          <button type="button" data-step="-1"><span aria-hidden="true">←&#xFE0E;&nbsp;</span>Prev</button>
+          <p class="lightbox__count"></p>
+          <button type="button" data-step="1">Next<span aria-hidden="true">&nbsp;→&#xFE0E;</span></button>
+          <button type="button" class="lightbox__close" autofocus>Close<span aria-hidden="true">&nbsp;×</span></button>
+        </div>
+      </div>
+    </dialog>`,
+  );
+  const dialog = one<HTMLDialogElement>('#plate-lightbox');
+  dialog.addEventListener('click', (event) => {
+    const target = event.target as Element;
+    const step = target.closest<HTMLElement>('[data-step]');
+    if (step) showPlate(plateIndex + Number(step.dataset.step));
+    else if (target === dialog || target.closest('.lightbox__close')) dialog.close(); // target === dialog: the backdrop
+  });
+  dialog.addEventListener('keydown', (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return; // leave browser shortcuts such as Alt+Left alone
+    if (event.key === 'ArrowLeft') showPlate(plateIndex - 1);
+    if (event.key === 'ArrowRight') showPlate(plateIndex + 1);
+  });
+  // Browsers that do not focus a clicked link (Safari) would otherwise drop focus at the top of the page.
+  dialog.addEventListener('close', () => {
+    root.classList.remove('is-lightbox-open');
+    plateOpener?.focus({ preventScroll: true });
+  });
+  return dialog;
+}
+
+function showPlate(index: number): void {
+  plateIndex = (index + plates.length) % plates.length;
+  const link = plates[plateIndex];
+  const thumb = link.querySelector('img');
+  const img = one<HTMLImageElement>('.lightbox__img');
+  img.src = link.href;
+  img.alt = thumb?.alt ?? '';
+  one('.lightbox__caption').textContent = link.dataset.lightboxCaption ?? '';
+  one('.lightbox__count').textContent = `${plateIndex + 1} / ${plates.length}`;
+}
+
+function openLightbox(link: HTMLAnchorElement): void {
+  lightbox ??= buildLightbox();
+  plates = plateLinks.filter((other) => other.dataset.lightboxGroup === link.dataset.lightboxGroup);
+  const sizes = plates.map((plate) => {
+    const thumb = plate.querySelector('img');
+    return { width: Number(thumb?.getAttribute('width')), height: Number(thumb?.getAttribute('height')) };
+  });
+  // One frame per group, sized for its tallest plate and never past its real pixels.
+  lightbox.style.setProperty('--ratio', String(Math.min(...sizes.map((size) => size.width / size.height))));
+  lightbox.style.setProperty('--h', String(Math.max(...sizes.map((size) => size.height))));
+  // Every caption in the group sits unseen in the same grid cell as the live one, so the longest sets the height
+  // at any width or text size and stepping never moves the controls.
+  one('.lightbox__captions').replaceChildren(
+    one('.lightbox__caption'),
+    ...plates.map((plate) => {
+      const sizer = document.createElement('span');
+      sizer.textContent = plate.dataset.lightboxCaption ?? '';
+      return sizer;
+    }),
+  );
+  plateOpener = link;
+  showPlate(plates.indexOf(link));
+  root.classList.add('is-lightbox-open'); // locks page scroll behind the dialog (see style.css)
+  lightbox.showModal();
+}
+
+if (typeof HTMLDialogElement === 'function') {
+  for (const link of plateLinks) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; // still a real link: open the plate in a new tab
+      event.preventDefault();
+      openLightbox(link);
+    });
+  }
+}
+
 // ---------- Index filter: dim in place, never collapse, so nothing below moves ----------
 
 const rows = all<HTMLElement>('.row');

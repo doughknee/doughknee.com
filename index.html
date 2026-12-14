@@ -227,11 +227,52 @@
         </div>
       </article>
 
-      <!-- 02 Scrollr: edge-to-edge ticker strip -->
+      <!-- 02 Sendline: portrait triptych. Three real Android screens side by side at every width, never stacked;
+           the light Route wall sits between the two dark screens. -->
+      <article class="project" aria-labelledby="p-sendline">
+        <div class="wrap">
+          <header class="project__head">
+            <p class="meta">02 · Native Android App · Material 3 Expressive</p>
+            <h3 id="p-sendline">Sendline</h3>
+            <a class="cta" href="https://github.com/doughknee/cut-tracker" target="_blank" rel="noopener noreferrer">Source · cut-tracker ↗&#xFE0E;</a>
+          </header>
+          <figure class="plate">
+            <div class="triptych" role="group" aria-label="Sendline screens">
+              <a href="/media/sendline-today-540.webp" target="_blank" rel="noopener" data-lightbox-group="sendline"
+                 data-lightbox-caption="PL. 03A — Daily script &amp; quick-log meal picker, dark theme.">
+                <img src="/media/sendline-today-540.webp" width="540" height="1200" loading="lazy" decoding="async"
+                     alt="Sendline's Today screen in dark theme: an Off day header on day 1 of 84, a V0 level card at 60 XP, and a script of Weigh in, Breakfast and Lunch above a quick-log meal picker.">
+              </a>
+              <a href="/media/sendline-route-540.webp" target="_blank" rel="noopener" data-lightbox-group="sendline"
+                 data-lightbox-caption="PL. 03B — Climbing-wall route tracker (V0 Week 1), light theme.">
+                <img src="/media/sendline-route-540.webp" width="540" height="960" loading="lazy" decoding="async"
+                     alt="Sendline's Route screen in light theme: the week of October 19 to 25 drawn as seven numbered climbing holds rising across a textured wall tagged V0 · Week 1, with Monday 19 selected.">
+              </a>
+              <a href="/media/sendline-lift-540.webp" target="_blank" rel="noopener" data-lightbox-group="sendline"
+                 data-lightbox-caption="PL. 03C — Offline lift session logger, dark theme.">
+                <img src="/media/sendline-lift-540.webp" width="540" height="1200" loading="lazy" decoding="async"
+                     alt="Sendline's Lift screen in dark theme: rep and weight steppers for push-ups, ab roller, lying leg raise, DB floor press at 55 lb and DB pullover, above an orange Save Session button.">
+              </a>
+            </div>
+            <figcaption>PL. 03A–C — Daily script, route wall &amp; lift log. Android captures, dark and light themes.</figcaption>
+          </figure>
+          <div class="project__copy">
+            <p>An offline-first Android cutting and training app built for climbers — every day is a hold, the week is a wall, and the program is a route. Designed in Kotlin Jetpack Compose with Material 3 Expressive and zero cloud accounts.</p>
+          </div>
+          <dl class="specs">
+            <div><dt class="meta">Stack</dt><dd>Kotlin&nbsp;· Jetpack Compose&nbsp;· M3E</dd></div>
+            <div><dt class="meta">Storage</dt><dd>100% Offline&nbsp;· On&#8209;Device Only</dd></div>
+            <div><dt class="meta">Surface</dt><dd>Route Wall&nbsp;· Meals&nbsp;· Lift Log</dd></div>
+            <div><dt class="meta">Status</dt><dd>Open Source&nbsp;· Android</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <!-- 03 Scrollr: edge-to-edge ticker strip -->
       <article class="project" aria-labelledby="p-scrollr">
         <div class="wrap">
           <header class="project__head">
-            <p class="meta">02 · Live Desktop Ticker · Active Product</p>
+            <p class="meta">03 · Live Desktop Ticker · Active Product</p>
             <h3 id="p-scrollr">Scrollr</h3>
             <a class="cta" href="https://myscrollr.com" target="_blank" rel="noopener noreferrer">myscrollr.com ↗&#xFE0E;</a>
           </header>
@@ -244,39 +285,43 @@
                  width="1400" height="238" loading="lazy" decoding="async"
                  alt="The Scrollr ticker pinned as three rows: live NCAAF and NFL scores, then a GitHub feed of pull requests, with a local clock on the right.">
           </div>
-          <figcaption class="wrap"><span class="plate__caption">PL. 03A — Scrollr ticker bar, dark theme, actual desktop capture.</span></figcaption>
+          <figcaption class="wrap"><span class="plate__caption">PL. 04A — Scrollr ticker bar, dark theme, actual desktop capture.</span></figcaption>
         </figure>
         <div class="wrap">
-          <!-- All three app screens visible at once: no tabs, no script. Each opens its full-size capture. -->
+          <!-- All three app screens visible at once: no tabs. Each is a real link to its full-size capture,
+               which main.ts upgrades to the shared plate lightbox. -->
           <ul class="filmstrip">
             <li>
               <figure class="plate">
-                <a href="/media/scrollr-sports-960.webp" target="_blank" rel="noopener">
+                <a href="/media/scrollr-sports-960.webp" target="_blank" rel="noopener" data-lightbox-group="scrollr"
+                   data-lightbox-caption="PL. 04B — Live Sports workspace (MLB &amp; NHL scores, dark mode).">
                   <img src="/media/scrollr-sports-960.webp" width="960" height="572" loading="lazy" decoding="async"
                        alt="The Scrollr desktop app on its Sports source: MLB and NHL scoreboards in a dark two-column grid beside a sidebar of sources.">
                   <span class="sr-only">(opens the full-size capture)</span>
                 </a>
-                <figcaption>PL. 03B — Live Sports workspace (MLB &amp; NHL scores, dark mode).</figcaption>
+                <figcaption>PL. 04B — Live Sports workspace (MLB &amp; NHL scores, dark mode).</figcaption>
               </figure>
             </li>
             <li>
               <figure class="plate">
-                <a href="/media/scrollr-catalog-960.webp" target="_blank" rel="noopener">
+                <a href="/media/scrollr-catalog-960.webp" target="_blank" rel="noopener" data-lightbox-group="scrollr"
+                   data-lightbox-caption="PL. 04C — Source catalog (Finance, Sports, Fantasy, News, Weather &amp; System Monitor).">
                   <img src="/media/scrollr-catalog-960.webp" width="960" height="572" loading="lazy" decoding="async"
                        alt="Scrollr's source catalog: cards for Finance, Sports, Fantasy, News, Clock, Timer, Weather and System Monitor, each marked Added.">
                   <span class="sr-only">(opens the full-size capture)</span>
                 </a>
-                <figcaption>PL. 03C — Source catalog (Finance, Sports, Fantasy, News, Weather &amp; System Monitor).</figcaption>
+                <figcaption>PL. 04C — Source catalog (Finance, Sports, Fantasy, News, Weather &amp; System Monitor).</figcaption>
               </figure>
             </li>
             <li>
               <figure class="plate">
-                <a href="/media/scrollr-settings-960.webp" target="_blank" rel="noopener">
+                <a href="/media/scrollr-settings-960.webp" target="_blank" rel="noopener" data-lightbox-group="scrollr"
+                   data-lightbox-caption="PL. 04D — Tokyo Night theme, display scale &amp; keyboard shortcuts.">
                   <img src="/media/scrollr-settings-960.webp" width="960" height="572" loading="lazy" decoding="async"
                        alt="Scrollr's settings screen: the Tokyo Night theme, color mode, display size, font weight, window behaviour and in-app keyboard shortcuts.">
                   <span class="sr-only">(opens the full-size capture)</span>
                 </a>
-                <figcaption>PL. 03D — Tokyo Night theme, display scale &amp; keyboard shortcuts.</figcaption>
+                <figcaption>PL. 04D — Tokyo Night theme, display scale &amp; keyboard shortcuts.</figcaption>
               </figure>
             </li>
           </ul>
@@ -293,11 +338,101 @@
         </div>
       </article>
 
-      <!-- 03 RelentNet: studio editorial split -->
+      <!-- 04 Eight Design Languages: the 4×2 specimen wall (2×4 on phones). Every tile is a real link to its plate;
+           main.ts upgrades them to the shared plate lightbox. -->
+      <article class="project" aria-labelledby="p-languages">
+        <div class="wrap">
+          <header class="project__head">
+            <p class="meta">04 · UI &amp; Design Study · 8 Standalone Sites</p>
+            <h3 id="p-languages">Eight Design Languages</h3>
+            <span class="meta project__tag">Private study</span>
+          </header>
+          <figure class="plate">
+            <ul class="wall">
+              <li>
+                <a class="wall__tile" href="/media/lang-01-swiss.webp" target="_blank" rel="noopener" data-lightbox-group="languages"
+                   data-lightbox-caption="PL. 05A — Swiss · Kunsthalle Vessel. 12-column museum grid, strict Swiss typography, single vermilion accent.">
+                  <img src="/media/lang-01-swiss.webp" width="960" height="600" loading="lazy" decoding="async"
+                       alt="Kunsthalle Vessel, a museum site in strict Swiss style: the exhibition title Vessels of the Interior in heavy black grotesque type on a white column grid, with one red square.">
+                  <span class="wall__label"><span class="wall__no">01</span> Swiss <span class="wall__brand">Kunsthalle Vessel</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="wall__tile" href="/media/lang-05-terminal.webp" target="_blank" rel="noopener" data-lightbox-group="languages"
+                   data-lightbox-caption="PL. 05B — Terminal · ferry. Amber-on-obsidian CLI documentation &amp; keyboard-first TUI layout.">
+                  <img src="/media/lang-05-terminal.webp" width="960" height="600" loading="lazy" decoding="async"
+                       alt="ferry, documentation for a deploy tool styled as a terminal: an amber ASCII logo and monospace text on near-black, a live deploy log, and a command reference table.">
+                  <span class="wall__label"><span class="wall__no">02</span> Terminal <span class="wall__brand">ferry</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="wall__tile" href="/media/lang-02-material.webp" target="_blank" rel="noopener" data-lightbox-group="languages"
+                   data-lightbox-caption="PL. 05C — Material · Meridian. Expressive tonal surfaces and live transit cards.">
+                  <img src="/media/lang-02-material.webp" width="960" height="600" loading="lazy" decoding="async"
+                       alt="Meridian, a transit app in Material 3 Expressive: a large blue card reading 4 min for Line 7 Northbound, beside pink and peach cards for a suspended line and nearby stops.">
+                  <span class="wall__label"><span class="wall__no">03</span> Material <span class="wall__brand">Meridian</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="wall__tile" href="/media/lang-08-applehig.webp" target="_blank" rel="noopener" data-lightbox-group="languages"
+                   data-lightbox-caption="PL. 05D — Apple HIG · Quarry 4. Pitch-black native Mac writing-app page with restrained hierarchy.">
+                  <img src="/media/lang-08-applehig.webp" width="960" height="600" loading="lazy" decoding="async"
+                       alt="Quarry 4, a page for a Mac writing app in Apple's style: the white headline Write it down. Find it later. centred on black, above a dark app window.">
+                  <span class="wall__label"><span class="wall__no">04</span> Apple HIG <span class="wall__brand">Quarry 4</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="wall__tile" href="/media/lang-04-editorial.webp" target="_blank" rel="noopener" data-lightbox-group="languages"
+                   data-lightbox-caption="PL. 05E — Editorial · The Salt Quarterly. Multi-column literary magazine serif print grid.">
+                  <img src="/media/lang-04-editorial.webp" width="960" height="600" loading="lazy" decoding="async"
+                       alt="The Salt Quarterly, a literary magazine in serif print style: the feature The Salt Road and What It Carried above three justified columns that open with a red drop cap.">
+                  <span class="wall__label"><span class="wall__no">05</span> Editorial <span class="wall__brand">The Salt Quarterly</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="wall__tile" href="/media/lang-06-softui.webp" target="_blank" rel="noopener" data-lightbox-group="languages"
+                   data-lightbox-caption="PL. 05F — Soft UI · Hollowmoth MS-1. Tactile hardware synth front panel with interactive knobs.">
+                  <img src="/media/lang-06-softui.webp" width="960" height="600" loading="lazy" decoding="async"
+                       alt="Hollowmoth MS-1, a synthesizer page in soft UI: a pale grey embossed front panel with four knobs, four sliders and waveform switches, beside the headline The MS-1 monophonic.">
+                  <span class="wall__label"><span class="wall__no">06</span> Soft UI <span class="wall__brand">Hollowmoth MS-1</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="wall__tile" href="/media/lang-03-brutalist.webp" target="_blank" rel="noopener" data-lightbox-group="languages"
+                   data-lightbox-caption="PL. 05G — Brutalist · The Cinder Room. Raw volunteer venue show calendar &amp; zine typography.">
+                  <img src="/media/lang-03-brutalist.webp" width="960" height="600" loading="lazy" decoding="async"
+                       alt="The Cinder Room, a volunteer-run venue site in raw brutalist style: black serif headings, blue underlined links, a yellow Tonight banner, and a bordered show calendar table.">
+                  <span class="wall__label"><span class="wall__no">07</span> Brutalist <span class="wall__brand">The Cinder Room</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="wall__tile" href="/media/lang-07-memphis.webp" target="_blank" rel="noopener" data-lightbox-group="languages"
+                   data-lightbox-caption="PL. 05H — Memphis · Bright Shoals ’26. Postmodern festival poster with hard ink offsets.">
+                  <img src="/media/lang-07-memphis.webp" width="960" height="600" loading="lazy" decoding="async"
+                       alt="Bright Shoals ’26, a festival site in Memphis style: chunky black and hot-pink lettering on cream with a cyan circle, a yellow triangle, dot grids, and hard-offset buttons.">
+                  <span class="wall__label"><span class="wall__no">08</span> Memphis <span class="wall__brand">Bright Shoals ’26</span></span>
+                </a>
+              </li>
+            </ul>
+            <figcaption>PL. 05A–H — Eight sites, eight design languages. Open any plate for its notes.</figcaption>
+          </figure>
+          <div class="project__copy">
+            <p>Eight complete standalone websites built from scratch — each committing 100% to a different design language and paired with a subject built for it.</p>
+          </div>
+          <dl class="specs">
+            <div><dt class="meta">Systems</dt><dd>Swiss&nbsp;· Material&nbsp;· Brutalist&nbsp;· Editorial</dd></div>
+            <div><dt class="meta">And more</dt><dd>Terminal&nbsp;· Soft UI&nbsp;· Memphis&nbsp;· Apple HIG</dd></div>
+            <div><dt class="meta">Craft</dt><dd>Hand&#8209;built HTML&nbsp;· CSS&nbsp;· Custom Tokens</dd></div>
+            <div><dt class="meta">Purpose</dt><dd>Visual Range&nbsp;· Zero Templates</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <!-- 05 RelentNet: studio editorial split -->
       <article class="project" aria-labelledby="p-relentnet">
         <div class="wrap">
           <header class="project__head">
-            <p class="meta">03 · Web &amp; Technology Studio · Nashville, TN</p>
+            <p class="meta">05 · Web &amp; Technology Studio · Nashville, TN</p>
             <h3 id="p-relentnet">RelentNet</h3>
             <a class="cta" href="https://relentnet.com" target="_blank" rel="noopener noreferrer">relentnet.com ↗&#xFE0E;</a>
           </header>
@@ -307,38 +442,38 @@
               <img data-plate-img src="/media/relentnet-home-1400.webp"
                    width="1400" height="875" loading="lazy" decoding="async"
                    alt="The relentnet.com homepage: the headline Your business has outgrown its tools. We fix that., a Book a Call button, and a portrait of founder Brandon Harris.">
-              <figcaption class="plate__caption">PL. 04A — RelentNet studio site · Nashville, TN (10,000+ admin hours automated).</figcaption>
+              <figcaption class="plate__caption">PL. 06A — RelentNet studio site · Nashville, TN (10,000+ admin hours automated).</figcaption>
             </figure>
             <div class="studio__brief">
               <span class="mark-tile"><img src="/media/relentnet-mark.svg" width="40" height="41" decoding="async" alt="RelentNet logo"></span>
-              <p>My Nashville studio for workflow diagnostics, white-glove websites, and custom software for small businesses. I handle everything from design and code to hosting and long-term stewardship.</p>
+              <p>My Nashville studio for workflow diagnostics, white-glove websites, and custom software for owner-led businesses — spanning commercial web builds, Go/Postgres operations tools, and white-label meeting platforms that I design, build, host, and run.</p>
               <div class="clients">
                 <p class="meta" id="casebook-label">Studio casebook</p>
                 <div class="casebook" role="group" aria-labelledby="casebook-label">
                   <a class="case is-active" href="/media/relentnet-home-1400.webp" data-plate-target="relentnet"
                      data-plate-src="/media/relentnet-home-1400.webp"
-                     data-plate-caption="PL. 04A — RelentNet studio site · Nashville, TN (10,000+ admin hours automated)."
+                     data-plate-caption="PL. 06A — RelentNet studio site · Nashville, TN (10,000+ admin hours automated)."
                      data-plate-alt="The relentnet.com homepage: the headline Your business has outgrown its tools. We fix that., a Book a Call button, and a portrait of founder Brandon Harris.">
                     <span class="case__no">01</span>
                     <span class="case__text"><span>RelentNet Studio</span><span class="case__note">relentnet.com</span></span>
                   </a>
                   <a class="case" href="/media/relentnet-1400.webp" data-plate-target="relentnet"
                      data-plate-src="/media/relentnet-1400.webp"
-                     data-plate-caption="PL. 04B — Cambridge Building Group · commercial construction hero, Nashville TN."
+                     data-plate-caption="PL. 06B — Cambridge Building Group · commercial construction hero, Nashville TN."
                      data-plate-alt="The Cambridge Building Group homepage built by RelentNet: a gear logo, the headline Building Nashville's Future, and stats for years of experience and projects completed.">
                     <span class="case__no">02</span>
                     <span class="case__text"><span>Cambridge Building Group</span><span class="case__note">Homepage</span></span>
                   </a>
                   <a class="case" href="/media/relentnet-services-1400.webp" data-plate-target="relentnet"
                      data-plate-src="/media/relentnet-services-1400.webp"
-                     data-plate-caption="PL. 04C — Cambridge Building Group · service architecture &amp; commercial markets."
+                     data-plate-caption="PL. 06C — Cambridge Building Group · service architecture &amp; commercial markets."
                      data-plate-alt="Cambridge Building Group's Services Provided page: cards for commercial, hospitality, industrial, multifamily, residential and pre-engineered metal construction.">
                     <span class="case__no">03</span>
                     <span class="case__text"><span>Cambridge Building Group</span><span class="case__note">Services</span></span>
                   </a>
                   <a class="case" href="/media/relentnet-record-1400.webp" data-plate-target="relentnet"
                      data-plate-src="/media/relentnet-record-1400.webp"
-                     data-plate-caption="PL. 04D — Cambridge Building Group · decade timeline &amp; licensing milestones."
+                     data-plate-caption="PL. 06D — Cambridge Building Group · decade timeline &amp; licensing milestones."
                      data-plate-alt="Cambridge Building Group's Building Blocks timeline: company founded in 2015, the Nashville Shores project and tornado recovery in 2020, an unlimited license in 2023, and leadership expansion in 2025.">
                     <span class="case__no">04</span>
                     <span class="case__text"><span>Cambridge Building Group</span><span class="case__note">Track Record</span></span>
@@ -350,10 +485,10 @@
             </div>
           </div>
           <dl class="specs">
-            <div><dt class="meta">Focus</dt><dd>Workflow Diagnostics&nbsp;· Custom Software</dd></div>
-            <div><dt class="meta">Scope</dt><dd>Design&nbsp;· Build&nbsp;· Hosting&nbsp;· Stewardship</dd></div>
-            <div><dt class="meta">Proof</dt><dd>10,000+ Hrs Automated&nbsp;· 99.99% Uptime</dd></div>
-            <div><dt class="meta">Based</dt><dd>Nashville, TN&nbsp;· Since 2022</dd></div>
+            <div><dt class="meta">Software</dt><dd>Helm PSA (Go/Postgres)&nbsp;· HQ&nbsp;· Storefronts</dd></div>
+            <div><dt class="meta">Scope</dt><dd>Diagnostics&nbsp;· Build&nbsp;· Hosting&nbsp;· Stewardship</dd></div>
+            <div><dt class="meta">Track record</dt><dd>10,000+ Hrs Automated&nbsp;· 99.99% Uptime</dd></div>
+            <div><dt class="meta">Studio</dt><dd>RelentNet&nbsp;· Nashville, TN&nbsp;· Since 2022</dd></div>
           </dl>
         </div>
       </article>
@@ -388,7 +523,7 @@
                 <span class="sleeve__progress" aria-hidden="true"></span>
               </span>
             </button>
-            <figcaption>PL. 05 — Never More Sure / Two Skies (Nashville · Atlanta), 3000×3000 cover.</figcaption>
+            <figcaption>PL. 07 — Never More Sure / Two Skies (Nashville · Atlanta), 3000×3000 cover.</figcaption>
           </figure>
 
           <div class="release__body">
@@ -442,7 +577,7 @@
                 <img src="/media/uptime-wifi.webp" width="720" height="405" decoding="async"
                      alt="Brandon at a desk between a $30 Wi-Fi extender and a $200 mesh system, under the words Which one?">
                 <span class="frame__title">Wi-Fi Extender vs. Mesh: What Your Home Actually Needs</span>
-                <span class="frame__meta">PL. 06 · Dec 2026 · 9:34</span>
+                <span class="frame__meta">PL. 08 · Dec 2026 · 9:34</span>
               </a>
             </li>
             <li>
@@ -450,7 +585,7 @@
                 <img src="/media/uptime-tv.webp" width="720" height="405" decoding="async"
                      alt="Brandon beside a TV showing Tracking Off, under the words 1-min fix!">
                 <span class="frame__title">How to Stop Your TV From Reporting What You Watch</span>
-                <span class="frame__meta">PL. 07 · Nov 2026 · 8:47</span>
+                <span class="frame__meta">PL. 09 · Nov 2026 · 8:47</span>
               </a>
             </li>
             <li>
@@ -458,7 +593,7 @@
                 <img src="/media/uptime-router.webp" width="720" height="405" decoding="async"
                      alt="Brandon peeking over a desk between an $80 router and a $280 router, under the words Which one?">
                 <span class="frame__title">How Much Should You Spend on a Router?</span>
-                <span class="frame__meta">PL. 08 · Nov 2026 · 8:29</span>
+                <span class="frame__meta">PL. 10 · Nov 2026 · 8:29</span>
               </a>
             </li>
           </ul>
@@ -489,30 +624,41 @@
             <button type="button" class="filter" data-filter="media" aria-pressed="false">Video &amp; Music</button>
             <button type="button" class="filter" data-filter="quests" aria-pressed="false">Side Quests</button>
           </div>
-          <p class="index-count" id="index-count" role="status">Showing 16 of 16 entries</p>
+          <p class="index-count" id="index-count" role="status">Showing 26 of 26 entries</p>
         </div>
 
         <div class="index-head" aria-hidden="true">
           <span>Year</span><span>Name</span><span>What it is</span><span>Status</span><span></span>
         </div>
         <ol class="index">
-          <li class="row" data-cat="software"><a href="https://aspectshift.doughknee.com" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">AspectShift</span><span class="row__what">Windows 21:9 ↔&#xFE0E; 16:9 framing, OBS automation &amp; OLED Guard</span><span class="row__status">Shipped</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
-          <li class="row" data-cat="software"><a href="https://myscrollr.com" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">Scrollr</span><span class="row__what">Live desktop ticker for sports scores, stocks, crypto &amp; feeds</span><span class="row__status">Active</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
-          <li class="row" data-cat="media"><a href="https://open.spotify.com/album/49JdT2cFaWPtE6YrMJqQeA" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">Never More Sure (EP)</span><span class="row__what">6-track Pop / R&amp;B-Soul EP released as doughknee</span><span class="row__status">Out now</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
-          <li class="row" data-cat="media"><a href="https://www.youtube.com/@uptimeyt" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">Uptime</span><span class="row__what">Scripted home-networking &amp; consumer tech YouTube channel</span><span class="row__status">Publishing</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
-          <li class="row" data-cat="client"><a href="https://relentnet.com" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">RelentNet</span><span class="row__what">Nashville studio for web software &amp; technology stewardship</span><span class="row__status">Active</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
-          <li class="row" data-cat="software"><a href="https://github.com/doughknee/cut-tracker" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">Sendline</span><span class="row__what">Offline Android nutrition &amp; cut tracker designed for climbers</span><span class="row__status">Open source</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
-          <li class="row" data-cat="client"><a href="https://github.com/doughknee/cambridgebg" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">Cambridge Building Group</span><span class="row__what">Commercial construction site &amp; invoicing portal (RelentNet)</span><span class="row__status">Shipped</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
-          <li class="row" data-cat="quests"><a href="https://github.com/doughknee/vencord-webcam-pro" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">Vencord Webcam Pro</span><span class="row__what">Discord userplugin to lock max webcam quality &amp; flip preview</span><span class="row__status">Open source</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
-          <li class="row" data-cat="software"><a href="https://github.com/doughknee/uptime-coolify-sync" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">Uptime Coolify Sync</span><span class="row__what">Keeps Uptime Kuma monitors synced with Coolify deployments</span><span class="row__status">Open source</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
-          <li class="row" data-cat="media"><a href="https://www.youtube.com/@donimacaroni" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">doughknee (YouTube)</span><span class="row__what">Unscripted personal channel &amp; diary episodes</span><span class="row__status">Personal</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
-          <li class="row" data-cat="media"><a href="https://www.youtube.com/@doughkneemusic" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">doughknee Music (YouTube)</span><span class="row__what">Official lyric videos &amp; visual album releases</span><span class="row__status">Publishing</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
-          <li class="row" data-cat="client"><a href="https://github.com/doughknee/home-court-tennis" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">Home Court Tennis</span><span class="row__what">Client site &amp; digital presence for Home Court Tennis</span><span class="row__status">Client build</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
-          <li class="row" data-cat="client"><a href="https://github.com/doughknee/gluth-wright" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">Gluth Wright</span><span class="row__what">Nashville realty web build via RelentNet</span><span class="row__status">Client build</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
-          <li class="row" data-cat="quests"><a href="https://queuepop.app" target="_blank" rel="noopener noreferrer"><span class="row__year">2025</span><span class="row__name">QueuePop</span><span class="row__what">League of Legends &amp; TFT queue notification bot</span><span class="row__status">Live</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
-          <li class="row" data-cat="quests"><a href="https://github.com/doughknee/skinbattle.lol" target="_blank" rel="noopener noreferrer"><span class="row__year">2025</span><span class="row__name">SkinBattle.lol</span><span class="row__what">Head-to-head League of Legends skin matchup voting</span><span class="row__status">Open source</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
-          <li class="row" data-cat="quests"><a href="https://github.com/doughknee/beagle-of-the-day" target="_blank" rel="noopener noreferrer"><span class="row__year">2025</span><span class="row__name">Beagle of the Day</span><span class="row__what">A small daily beagle web experiment because why not</span><span class="row__status">Running daily</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="software"><a class="row__inner" href="https://aspectshift.doughknee.com" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">AspectShift</span><span class="row__what">Windows 21:9 ↔&#xFE0E; 16:9 framing, OBS automation &amp; OLED Guard</span><span class="row__status">Shipped</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="software"><a class="row__inner" href="https://myscrollr.com" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">Scrollr</span><span class="row__what">Live desktop ticker for sports scores, stocks, crypto &amp; feeds</span><span class="row__status">Active</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="software"><a class="row__inner" href="https://github.com/doughknee/cut-tracker" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">Sendline</span><span class="row__what">Offline Android nutrition &amp; climbing-route tracker (Kotlin M3E)</span><span class="row__status">Open source</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="software"><a class="row__inner" href="https://github.com/RelentNet/srtrelativity" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">SRTRelativity</span><span class="row__what">Sync-first live multi-camera relay aligning SRT/RTMP/NDI/OMT streams</span><span class="row__status">Open source</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="client"><div class="row__inner row__inner--private"><span class="row__year">2026</span><span class="row__name">Helm</span><span class="row__what">PSA platform (tickets, time, assets &amp; client portal) in Go, Postgres &amp; TanStack</span><span class="row__status">Private · Client<span class="sr-only"> (private project, no public link)</span></span></div></li>
+          <li class="row" data-cat="client"><div class="row__inner row__inner--private"><span class="row__year">2026</span><span class="row__name">RelentNet HQ</span><span class="row__what">White-label meeting intelligence &amp; agency operations platform</span><span class="row__status">Private · Studio<span class="sr-only"> (private project, no public link)</span></span></div></li>
+          <li class="row" data-cat="client"><a class="row__inner" href="https://relentnet.com" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">RelentNet</span><span class="row__what">Nashville studio for workflow diagnostics, web &amp; custom software</span><span class="row__status">Active</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="client"><a class="row__inner" href="https://github.com/RelentNet/animeniacs-shop" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">Animeniacs Shop</span><span class="row__what">Full e-commerce storefront built with Next.js, Square, Logto &amp; Postgres</span><span class="row__status">Shipped</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="software"><div class="row__inner row__inner--private"><span class="row__year">2026</span><span class="row__name">Olvyx Play &amp; Jarvis</span><span class="row__what">Cross-platform libmpv media player &amp; local-LLM home voice assistant on Unraid</span><span class="row__status">Private · HomeLab<span class="sr-only"> (private project, no public link)</span></span></div></li>
+          <li class="row" data-cat="software"><div class="row__inner row__inner--private"><span class="row__year">2026</span><span class="row__name">Wren</span><span class="row__what">Native Android JMAP email client in Kotlin Compose &amp; Material 3 Expressive</span><span class="row__status">Private · Personal<span class="sr-only"> (private project, no public link)</span></span></div></li>
+          <li class="row" data-cat="quests"><div class="row__inner row__inner--private"><span class="row__year">2026</span><span class="row__name">Eight Design Languages</span><span class="row__what">Eight standalone websites, each committing completely to one design language</span><span class="row__status">Private · Study<span class="sr-only"> (private project, no public link)</span></span></div></li>
+          <li class="row" data-cat="software"><div class="row__inner row__inner--private"><span class="row__year">2026</span><span class="row__name">Claude × Gemini Audit</span><span class="row__what">Multi-model code &amp; visual verification orchestrator across Gemini, Claude &amp; Codex</span><span class="row__status">Private · Tooling<span class="sr-only"> (private project, no public link)</span></span></div></li>
+          <li class="row" data-cat="media"><a class="row__inner" href="https://open.spotify.com/album/49JdT2cFaWPtE6YrMJqQeA" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">Never More Sure (EP)</span><span class="row__what">6-track Pop / R&amp;B-Soul EP released as doughknee</span><span class="row__status">Out now</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="media"><a class="row__inner" href="https://www.youtube.com/@uptimeyt" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">Uptime</span><span class="row__what">Scripted home-networking &amp; consumer tech YouTube channel</span><span class="row__status">Publishing</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="client"><a class="row__inner" href="https://github.com/doughknee/cambridgebg" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">Cambridge Building Group</span><span class="row__what">Commercial construction site &amp; invoicing portal (RelentNet)</span><span class="row__status">Shipped</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="quests"><a class="row__inner" href="https://github.com/doughknee/vencord-webcam-pro" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">Vencord Webcam Pro</span><span class="row__what">Discord userplugin to lock max webcam quality &amp; flip preview</span><span class="row__status">Open source</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="software"><a class="row__inner" href="https://github.com/doughknee/uptime-coolify-sync" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">Uptime Coolify Sync</span><span class="row__what">Keeps Uptime Kuma monitors synced with Coolify deployments</span><span class="row__status">Open source</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="media"><a class="row__inner" href="https://www.youtube.com/@donimacaroni" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">doughknee (YouTube)</span><span class="row__what">Unscripted personal channel &amp; diary episodes</span><span class="row__status">Personal</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="media"><a class="row__inner" href="https://www.youtube.com/@doughkneemusic" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">doughknee Music (YouTube)</span><span class="row__what">Official lyric videos &amp; visual album releases</span><span class="row__status">Publishing</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="client"><a class="row__inner" href="https://github.com/doughknee/home-court-tennis" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">Home Court Tennis</span><span class="row__what">Client site &amp; digital presence for Home Court Tennis</span><span class="row__status">Client build</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="client"><a class="row__inner" href="https://github.com/doughknee/gluth-wright" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">Gluth Wright</span><span class="row__what">Nashville realty web build via RelentNet</span><span class="row__status">Client build</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="quests"><div class="row__inner row__inner--private"><span class="row__year">2026</span><span class="row__name">Catacomb Fight</span><span class="row__what">Original roguelike deckbuilder game built in Godot</span><span class="row__status">Private · Game<span class="sr-only"> (private project, no public link)</span></span></div></li>
+          <li class="row" data-cat="quests"><div class="row__inner row__inner--private"><span class="row__year">2025</span><span class="row__name">Lowroll</span><span class="row__what">Post-game TFT coaching app — “It wasn’t the lowroll.”</span><span class="row__status">Private · Game<span class="sr-only"> (private project, no public link)</span></span></div></li>
+          <li class="row" data-cat="quests"><a class="row__inner" href="https://queuepop.app" target="_blank" rel="noopener noreferrer"><span class="row__year">2025</span><span class="row__name">QueuePop</span><span class="row__what">League of Legends &amp; TFT queue notification bot</span><span class="row__status">Live</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="quests"><a class="row__inner" href="https://github.com/doughknee/skinbattle.lol" target="_blank" rel="noopener noreferrer"><span class="row__year">2025</span><span class="row__name">SkinBattle.lol</span><span class="row__what">Head-to-head League of Legends skin matchup voting</span><span class="row__status">Open source</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="quests"><a class="row__inner" href="https://github.com/doughknee/beagle-of-the-day" target="_blank" rel="noopener noreferrer"><span class="row__year">2025</span><span class="row__name">Beagle of the Day</span><span class="row__what">A small daily beagle web experiment because why not</span><span class="row__status">Running daily</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
         </ol>
+        <p class="index-note">Private and internal builds available to walk through on request.</p>
       </div>
     </section>
 
