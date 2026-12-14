@@ -744,12 +744,14 @@ html:not(.js) .theme-toggle { visibility: hidden; }
     background: color-mix(in srgb, var(--bg) 20%, #0E0D0C);
   }
 }
+html:not(.js) .js-only { display: none; }
 .lightbox {
   --pad: 12px;
   --caption: 54px; /* the usual caption height (three lines on phones), budgeted when sizing the frame */
   width: fit-content;
   min-width: min(480px, 100vw - 16px);
   max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 16px);
   max-height: calc(100dvh - 16px);
   margin: auto; /* the reset above removes the browser's own centring */
   background: var(--bg);
@@ -764,8 +766,17 @@ html:not(.js) .theme-toggle { visibility: hidden; }
 }
 .lightbox__panel { padding: var(--pad) var(--pad) 0; }
 .lightbox__frame {
+  position: relative;
   box-sizing: content-box;
   /* As tall as the screen, the screen's width, and the plate's real pixels allow. 76px = margins, borders, gaps and the 44px bar. */
+  height: max(
+    160px,
+    min(
+      100vh - 76px - 2 * var(--pad) - var(--caption),
+      (100vw - 20px - 2 * var(--pad)) / var(--ratio),
+      var(--h) * 1px
+    )
+  );
   height: max(
     160px, /* very short windows: the plate keeps a usable size and the dialog scrolls instead */
     min(
@@ -781,7 +792,22 @@ html:not(.js) .theme-toggle { visibility: hidden; }
   border-radius: 2px;
 }
 /* The image always fills the frame (same idea as the AspectShift stage), so a shorter plate changes no geometry. */
-.lightbox__img { width: 100%; height: 100%; object-fit: contain; }
+.lightbox__img { width: 100%; height: 100%; object-fit: contain; transition: opacity 120ms var(--ease); }
+.lightbox__img.is-loading { opacity: 0; }
+.lightbox__error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  padding: 20px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #ECE6DA;
+}
+.lightbox__error[hidden] { display: none; }
+.lightbox__error a { color: #E2714A; text-decoration: underline; }
 /* width: 0 keeps long captions from widening the dialog past its plate; min-width then fills the dialog. */
 .lightbox__captions, .lightbox__bar { width: 0; min-width: 100%; }
 .lightbox__captions { display: grid; grid-template-columns: minmax(0, 1fr); min-height: var(--caption); }
@@ -1185,7 +1211,6 @@ html:not(.js) .filters { display: none; }
   .vinyl__disc { animation: none; }
   .sleeve__progress { transition: none; }
   .lightbox[open], .lightbox[open]::backdrop { animation: none; }
-  .menu[open] .menu:not([open]) .drawer { display: none; }
-.drawer { animation: none; }
+  .menu[open] .drawer { animation: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

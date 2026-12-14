@@ -123,14 +123,18 @@ let lightbox: HTMLDialogElement | undefined;
 let plates: HTMLAnchorElement[] = [];
 let plateIndex = 0;
 let plateOpener: HTMLAnchorElement | undefined;
+let lightboxGen = 0;
 
 function buildLightbox(): HTMLDialogElement {
   document.body.insertAdjacentHTML(
     'beforeend',
-    `<dialog class="lightbox" id="plate-lightbox" aria-label="Plate viewer">
+    `<dialog class="lightbox" id="plate-lightbox" aria-label="Plate viewer" aria-describedby="lightbox-caption">
       <div class="lightbox__panel">
-        <div class="lightbox__frame"><img class="lightbox__img" alt="" decoding="async"></div>
-        <div class="plate__caption lightbox__captions"><p class="lightbox__caption" aria-live="polite"></p></div>
+        <div class="lightbox__frame">
+          <img class="lightbox__img" alt="" decoding="async">
+          <p class="lightbox__error" hidden>Could not load plate. <a class="lightbox__direct" target="_blank" rel="noopener">Open image directly ↗&#xFE0E;</a></p>
+        </div>
+        <div class="plate__caption lightbox__captions"><p class="lightbox__caption" id="lightbox-caption" aria-live="polite"></p></div>
         <div class="lightbox__bar">
           <button type="button" data-step="-1"><span aria-hidden="true">←&#xFE0E;&nbsp;</span>Prev</button>
           <p class="lightbox__count"></p>
@@ -154,6 +158,7 @@ function buildLightbox(): HTMLDialogElement {
   });
   // Browsers that do not focus a clicked link (Safari) would otherwise drop focus at the top of the page.
   dialog.addEventListener('close', () => {
+    if (dialog.open) return; // ignore stale close events if the viewer already reopened
     root.classList.remove('is-lightbox-open');
     plateOpener?.focus({ preventScroll: true });
   });
@@ -165,10 +170,30 @@ function showPlate(index: number): void {
   const link = plates[plateIndex];
   const thumb = link.querySelector('img');
   const img = one<HTMLImageElement>('.lightbox__img');
-  img.src = link.href;
-  img.alt = thumb?.alt ?? '';
+  const errBox = one<HTMLElement>('.lightbox__error');
+  const direct = one<HTMLAnchorElement>('.lightbox__direct');
+  const req = ++lightboxGen;
+
   one('.lightbox__caption').textContent = link.dataset.lightboxCaption ?? '';
   one('.lightbox__count').textContent = `${plateIndex + 1} / ${plates.length}`;
+  errBox.hidden = true;
+  direct.href = link.href;
+
+  const loader = new Image();
+  loader.src = link.href;
+  img.classList.add('is-loading');
+  loader.decode().then(() => {
+    if (req !== lightboxGen) return;
+    img.src = link.href;
+    img.alt = thumb?.alt ?? '';
+    img.classList.remove('is-loading');
+  }).catch(() => {
+    if (req !== lightboxGen) return;
+    img.removeAttribute('src');
+    img.alt = '';
+    img.classList.add('is-loading');
+    errBox.hidden = false;
+  });
 }
 
 function openLightbox(link: HTMLAnchorElement): void {
