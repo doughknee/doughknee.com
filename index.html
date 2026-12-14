@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brandon Harris (doughknee) — apps, studio work, videos &amp; music from Nashville</title>
+  <meta name="description" content="Brandon Harris builds native desktop apps and web software, runs the Nashville studio RelentNet, makes home-tech videos on Uptime, and releases music as doughknee.">
+  <meta name="author" content="Brandon Harris">
+  <meta name="theme-color" content="#F6F3EC">
+  <link rel="canonical" href="https://doughknee.com/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="doughknee">
+  <meta property="og:url" content="https://doughknee.com/">
+  <meta property="og:title" content="Brandon Harris (doughknee) — The Studio Catalogue">
+  <meta property="og:description" content="Native desktop apps, web software, a Nashville studio, home-tech videos, and an EP. Everything Brandon Harris makes, in one catalogue.">
+  <meta property="og:image" content="https://doughknee.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="doughknee — the studio catalogue of Brandon Harris">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Brandon Harris (doughknee) — The Studio Catalogue">
+  <meta name="twitter:description" content="Native desktop apps, web software, a Nashville studio, home-tech videos, and an EP. Everything Brandon Harris makes, in one catalogue.">
+  <meta name="twitter:image" content="https://doughknee.com/og-image.png">
+
+  <!-- Apply the saved or preferred theme before first paint, and mark the page as scripted. -->
+  <script>
+    (function () {
+      var root = document.documentElement, theme;
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      root.dataset.theme = theme;
+      root.classList.add('js');
+    })();
+  </script>
+
+  <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/src/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Brandon Harris",
+    "alternateName": "doughknee",
+    "url": "https://doughknee.com/",
+    "image": "https://doughknee.com/media/portrait-1000.webp",
+    "jobTitle": "Software developer and founder of RelentNet",
+    "description": "Builds native desktop apps and web software, runs the Nashville studio RelentNet, makes home-tech videos on Uptime, and releases music as doughknee.",
+    "homeLocation": { "@type": "Place", "name": "Nashville, TN" },
+    "worksFor": { "@type": "Organization", "name": "RelentNet", "url": "https://relentnet.com" },
+    "sameAs": [
+      "https://github.com/doughknee",
+      "https://github.com/RelentNet",
+      "https://relentnet.com",
+      "https://www.youtube.com/@uptimeyt",
+      "https://www.youtube.com/@donimacaroni",
+      "https://www.youtube.com/@doughkneemusic"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar wrap">
+    <div class="topbar__inner">
+      <a class="wordmark" href="#top" aria-label="doughknee, back to top">doughknee<span class="wordmark__dot">.</span></a>
+
+      <nav class="nav" aria-label="Sections">
+        <a href="#work"><span class="nav__no">§01</span> Work</a>
+        <a href="#creative"><span class="nav__no">§02</span> Sound &amp; Picture</a>
+        <a href="#index"><span class="nav__no">§03</span> Index</a>
+        <a href="#contact"><span class="nav__no">§04</span> Contact</a>
+      </nav>
+
+      <div class="np">
+        <p class="np__text">
+          <svg class="np__glyph" viewBox="0 0 8 8" width="8" height="8" aria-hidden="true"><path class="glyph-play" d="M1 0l7 4-7 4z"/><path class="glyph-pause" d="M1 0h2v8H1zM5 0h2v8H5z"/></svg>
+          <span class="np__title">Not Going Anywhere</span>
+          <span class="np__time"><span class="np__sep">· </span><span data-elapsed>0:00</span><span class="np__total"> / 0:20</span></span>
+        </p>
+        <button type="button" class="icon-btn np__btn" data-preview-toggle aria-label="Play 20s preview">
+          <svg class="icon icon-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+          <svg class="icon icon-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 5.5h3.5v13H7zM13.5 5.5H17v13h-3.5z"/></svg>
+        </button>
+      </div>
+
+      <button type="button" class="icon-btn theme-toggle" aria-label="Switch theme">
+        <svg class="icon icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"/></svg>
+        <svg class="icon icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg>
+      </button>
+
+      <a class="btn say-hi" href="#contact">Say hi</a>
+
+      <details class="menu">
+        <summary class="icon-btn" aria-label="Menu">
+          <svg class="icon icon-menu" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8.5h16M4 15.5h16"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </summary>
+        <nav class="drawer" aria-label="Sections">
+          <a href="#work"><span class="nav__no">§01</span> Work</a>
+          <a href="#creative"><span class="nav__no">§02</span> Sound &amp; Picture</a>
+          <a href="#index"><span class="nav__no">§03</span> Index</a>
+          <a href="#contact"><span class="nav__no">§04</span> Contact</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Hero -->
+    <section class="hero wrap" id="top">
+      <div class="hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">Brandon Harris · doughknee · Nashville, TN</p>
+          <h1>I love making pretty applications — <span class="accent-phrase">it's kind of a problem.</span></h1>
+          <p class="lede">I build native desktop apps and web software, run my Nashville studio RelentNet, make home-tech videos on Uptime, and release music as doughknee. Everything I make and do lives below.</p>
+          <ul class="quicklinks">
+            <li><a href="https://github.com/doughknee" target="_blank" rel="noopener noreferrer">GitHub ↗&#xFE0E;</a></li>
+            <li><a href="https://relentnet.com" target="_blank" rel="noopener noreferrer">RelentNet ↗&#xFE0E;</a></li>
+            <li><a href="https://www.youtube.com/@uptimeyt" target="_blank" rel="noopener noreferrer">Uptime ↗&#xFE0E;</a></li>
+            <li><a href="https://open.spotify.com/album/49JdT2cFaWPtE6YrMJqQeA" target="_blank" rel="noopener noreferrer">Spotify ↗&#xFE0E;</a></li>
+            <li><a href="#contact">Email ↓</a></li>
+          </ul>
+        </div>
+        <!-- sizes says 213px on phones on purpose: 3x screens then pick the 640px file (176 KB, still 1.8x sharp)
+             instead of the 1000px one (375 KB), which keeps LCP under 2.5s on a slow connection. -->
+        <figure class="plate hero__portrait">
+          <img src="/media/portrait-640.webp"
+               srcset="/media/portrait-640.webp 640w, /media/portrait-1000.webp 1000w"
+               sizes="(min-width: 1296px) 440px, (min-width: 768px) 36vw, 213px"
+               width="640" height="800" fetchpriority="high" loading="eager" decoding="async"
+               alt="Brandon Harris smiling outdoors in a beanie, round glasses and a patterned wool sweater, lit by low golden-hour sun.">
+          <figcaption>PL. 01 — Brandon Harris. Canon, golden hour, Nashville TN.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- §01 Work -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="folio">§01</p>
+          <h2 id="work-title">Selected Work</h2>
+        </header>
+      </div>
+
+      <!-- 01 AspectShift: lead full-width plate -->
+      <article class="project" aria-labelledby="p-aspectshift">
+        <div class="wrap">
+          <header class="project__head">
+            <p class="meta">01 · Windows Desktop Utility · Shipped v1.7.0</p>
+            <h3 id="p-aspectshift">AspectShift</h3>
+            <a class="cta" href="https://aspectshift.doughknee.com" target="_blank" rel="noopener noreferrer">aspectshift.doughknee.com ↗&#xFE0E;</a>
+          </header>
+          <figure class="plate">
+            <div class="bezel">
+              <img src="/media/aspectshift-1400.webp"
+                   srcset="/media/aspectshift-800.webp 800w, /media/aspectshift-1400.webp 1080w"
+                   sizes="(min-width: 1296px) 1080px, calc(100vw - 64px)"
+                   width="1080" height="740" loading="lazy" decoding="async"
+                   alt="AspectShift's Quick Switch screen on Windows: a 3440×1440 monitor preview with 21:9 Native, 16:9 Centered and Readable Call modes, a global hotkey, and auto-switch rules for games and call apps.">
+            </div>
+            <div class="project__notes">
+              <figcaption>PL. 02 — AspectShift v1.7.0, Windows 11, live build.</figcaption>
+              <div class="project__copy">
+                <p>Switches an ultrawide monitor cleanly between 21:9 and 16:9 for OBS, video calls, and fullscreen games — with zero OBS required, OLED Guard, Stream Deck support, and automatic window snap-back.</p>
+                <a class="sublink" href="https://github.com/doughknee/aspectshift-releases" target="_blank" rel="noopener noreferrer">GitHub Releases ↗&#xFE0E;</a>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </article>
+
+      <!-- 02 Scrollr: edge-to-edge ticker strip -->
+      <article class="project" aria-labelledby="p-scrollr">
+        <div class="wrap">
+          <header class="project__head">
+            <p class="meta">02 · Live Desktop Ticker · Active Product</p>
+            <h3 id="p-scrollr">Scrollr</h3>
+            <a class="cta" href="https://myscrollr.com" target="_blank" rel="noopener noreferrer">myscrollr.com ↗&#xFE0E;</a>
+          </header>
+        </div>
+        <figure class="plate">
+          <div class="ticker">
+            <img src="/media/scrollr-1400.webp"
+                 srcset="/media/scrollr-800.webp 800w, /media/scrollr-1400.webp 1400w"
+                 sizes="(min-width: 1400px) 1400px, (min-width: 566px) 100vw, 566px"
+                 width="1400" height="238" loading="lazy" decoding="async"
+                 alt="The Scrollr ticker pinned as three rows: live NCAAF and NFL scores, then a GitHub feed of pull requests, with a local clock on the right.">
+          </div>
+          <div class="wrap">
+            <div class="project__notes">
+              <figcaption>PL. 03 — Scrollr ticker bar, dark theme, actual desktop capture.</figcaption>
+              <div class="project__copy">
+                <p>Pins live sports scores, stocks, crypto, and custom feeds along the edge of your screen so you stop alt-tabbing mid-work.</p>
+                <a class="sublink" href="https://github.com/doughknee/myscrollr" target="_blank" rel="noopener noreferrer">Source on GitHub ↗&#xFE0E;</a>
+              </div>
+            </div>
+          </div>
+        </figure>
+      </article>
+
+      <!-- 03 RelentNet: studio editorial split -->
+      <article class="project" aria-labelledby="p-relentnet">
+        <div class="wrap">
+          <header class="project__head">
+            <p class="meta">03 · Web &amp; Technology Studio · Nashville, TN</p>
+            <h3 id="p-relentnet">RelentNet</h3>
+            <a class="cta" href="https://relentnet.com" target="_blank" rel="noopener noreferrer">relentnet.com ↗&#xFE0E;</a>
+          </header>
+          <div class="studio">
+            <figure class="plate">
+              <img src="/media/relentnet-1400.webp"
+                   srcset="/media/relentnet-800.webp 800w, /media/relentnet-1400.webp 1400w"
+                   sizes="(min-width: 1296px) 706px, (min-width: 900px) 58vw, calc(100vw - 40px)"
+                   width="1400" height="875" loading="lazy" decoding="async"
+                   alt="The Cambridge Building Group homepage built by RelentNet: a gear logo, the headline Building Nashville's Future, and stats for years of experience and projects completed.">
+              <figcaption>PL. 04 — RelentNet client showcase · Cambridge Building Group, Nashville TN.</figcaption>
+            </figure>
+            <div class="studio__brief">
+              <span class="mark-tile"><img src="/media/relentnet-mark.svg" width="40" height="41" loading="lazy" decoding="async" alt="RelentNet logo"></span>
+              <p>My Nashville studio for workflow diagnostics, white-glove websites, and custom software for small businesses. I handle everything from design and code to hosting and long-term stewardship.</p>
+              <div class="clients">
+                <p class="meta" id="clients-label">Shipped client builds</p>
+                <ul aria-labelledby="clients-label">
+                  <li>Cambridge Building Group</li>
+                  <li>Home Court Tennis</li>
+                  <li>Gluth Wright</li>
+                  <li>StarKids</li>
+                </ul>
+              </div>
+              <a class="btn" href="https://relentnet.com" target="_blank" rel="noopener noreferrer">Visit RelentNet ↗&#xFE0E;</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- §02 Sound & Picture -->
+    <section class="section" id="creative" aria-labelledby="creative-title">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="folio">§02</p>
+          <h2 id="creative-title">Sound &amp; Picture</h2>
+        </header>
+
+        <!-- Never More Sure: the one signature interaction -->
+        <article class="release" aria-labelledby="release-title">
+          <figure class="plate release__sleeve">
+            <button type="button" class="sleeve-trigger" data-preview-toggle disabled aria-pressed="false" aria-label="Play 20-second preview of Not Going Anywhere from Never More Sure EP">
+              <span class="sleeve">
+                <span class="vinyl" aria-hidden="true">
+                  <span class="vinyl__disc"><span class="vinyl__label">doughknee</span></span>
+                </span>
+                <img class="sleeve__cover" src="/media/never-more-sure-600.webp"
+                     srcset="/media/never-more-sure-600.webp 600w, /media/never-more-sure-1000.webp 1000w"
+                     sizes="(min-width: 1296px) 460px, (min-width: 900px) 38vw, 72vw"
+                     width="600" height="600" loading="lazy" decoding="async"
+                     alt="Never More Sure cover art: the Nashville skyline at sunset, mirrored below into the Atlanta skyline at night.">
+                <span class="sleeve__badge" aria-hidden="true">
+                  <svg class="icon icon-play" viewBox="0 0 24 24" width="20" height="20"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+                  <svg class="icon icon-pause" viewBox="0 0 24 24" width="20" height="20"><path d="M7 5.5h3.5v13H7zM13.5 5.5H17v13h-3.5z"/></svg>
+                </span>
+                <span class="sleeve__progress" aria-hidden="true"></span>
+              </span>
+            </button>
+            <figcaption>PL. 05 — Never More Sure / Two Skies (Nashville · Atlanta), 3000×3000 cover.</figcaption>
+          </figure>
+
+          <div class="release__body">
+            <p class="eyebrow">EP · 6 tracks · Pop / R&amp;B-Soul · 2026</p>
+            <h3 id="release-title">Never More Sure</h3>
+            <p class="release__line">Six songs about Nashville, Atlanta, and trading two houses for one front door.</p>
+
+            <div class="preview" role="group" aria-label="Audio preview">
+              <audio id="preview-audio" controls preload="none" src="/media/not-going-anywhere-preview.mp3"></audio>
+              <div class="preview__row">
+                <button type="button" class="btn preview__btn" data-preview-toggle>
+                  <svg class="icon icon-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+                  <svg class="icon icon-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 5.5h3.5v13H7zM13.5 5.5H17v13h-3.5z"/></svg>
+                  <span class="preview__labels"><span class="label-play">Play 20s preview</span><span class="label-pause">Pause preview</span></span>
+                </button>
+                <p class="preview__track">01 · Not Going Anywhere <span class="nowrap">(20s preview)</span></p>
+                <p class="preview__time"><span data-elapsed>0:00</span> / 0:20</p>
+              </div>
+              <input class="preview__seek" type="range" min="0" max="20" step="0.1" value="0" aria-label="Seek 20-second preview of Not Going Anywhere">
+              <p class="sr-only" id="preview-status" aria-live="polite"></p>
+            </div>
+
+            <ol class="tracklist" aria-label="Never More Sure tracklist">
+              <li><span class="track__no">01</span><span class="track__title">Not Going Anywhere</span><span class="track__note">Preview ↑</span><span class="track__len">3:57</span></li>
+              <li><span class="track__no">02</span><span class="track__title">Two of Everything</span><span class="track__len">3:58</span></li>
+              <li><span class="track__no">03</span><span class="track__title">The Room</span><span class="track__note"><span aria-hidden="true">[E]</span><span class="sr-only">Explicit</span></span></li>
+              <li><span class="track__no">04</span><span class="track__title">Just Keys</span><span class="track__note"><span aria-hidden="true">[E]</span><span class="sr-only">Explicit</span></span></li>
+              <li><span class="track__no">05</span><span class="track__title">Nothing With You</span></li>
+              <li><span class="track__no">06</span><span class="track__title">Never More Sure</span></li>
+            </ol>
+
+            <ul class="linkrow" aria-label="Listen to the full EP">
+              <li><a class="cta" href="https://open.spotify.com/album/49JdT2cFaWPtE6YrMJqQeA" target="_blank" rel="noopener noreferrer">Spotify ↗&#xFE0E;</a></li>
+              <li><a class="cta" href="https://music.apple.com/us/album/never-more-sure-ep/6842599675" target="_blank" rel="noopener noreferrer">Apple Music ↗&#xFE0E;</a></li>
+              <li><a class="cta" href="https://www.youtube.com/@doughkneemusic" target="_blank" rel="noopener noreferrer">Lyric Videos ↗&#xFE0E;</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Uptime contact sheet -->
+        <section class="uptime" aria-labelledby="uptime-title">
+          <header class="project__head">
+            <p class="meta">Scripted home-tech &amp; consumer IT explainers</p>
+            <h3 id="uptime-title">Uptime</h3>
+            <a class="cta" href="https://www.youtube.com/@uptimeyt" target="_blank" rel="noopener noreferrer">youtube.com/@uptimeyt ↗&#xFE0E;</a>
+          </header>
+          <ul class="sheet">
+            <li>
+              <a class="frame" href="https://www.youtube.com/watch?v=o73MFWOE1R4" target="_blank" rel="noopener noreferrer">
+                <img src="/media/uptime-wifi.webp" width="720" height="405" loading="lazy" decoding="async"
+                     alt="Brandon at a desk between a $30 Wi-Fi extender and a $200 mesh system, under the words Which one?">
+                <span class="frame__title">Wi-Fi Extender vs. Mesh: What Your Home Actually Needs</span>
+                <span class="frame__meta">PL. 06 · Dec 2026 · 9:35</span>
+              </a>
+            </li>
+            <li>
+              <a class="frame" href="https://www.youtube.com/watch?v=bPcW2tD7ocA" target="_blank" rel="noopener noreferrer">
+                <img src="/media/uptime-tv.webp" width="720" height="405" loading="lazy" decoding="async"
+                     alt="Brandon beside a TV showing Tracking Off, under the words 1-min fix!">
+                <span class="frame__title">How to Stop Your TV From Reporting What You Watch</span>
+                <span class="frame__meta">PL. 07 · Nov 2026 · 8:48</span>
+              </a>
+            </li>
+            <li>
+              <a class="frame" href="https://www.youtube.com/watch?v=v5oXIBleh8E" target="_blank" rel="noopener noreferrer">
+                <img src="/media/uptime-router.webp" width="720" height="405" loading="lazy" decoding="async"
+                     alt="Brandon peeking over a desk between an $80 router and a $280 router, under the words Which one?">
+                <span class="frame__title">How Much Should You Spend on a Router?</span>
+                <span class="frame__meta">PL. 08 · Nov 2026 · 8:30</span>
+              </a>
+            </li>
+          </ul>
+
+          <!-- Personal channel: deliberately separate from Uptime -->
+          <div class="personal">
+            <p class="personal__name">doughknee <span class="meta">(Personal YouTube)</span></p>
+            <p class="personal__what">Unscripted personal videos and thoughts — separate from Uptime, low editing, good vibes.</p>
+            <a class="cta" href="https://www.youtube.com/@donimacaroni" target="_blank" rel="noopener noreferrer">youtube.com/@donimacaroni ↗&#xFE0E;</a>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- §03 Index -->
+    <section class="section" id="index" aria-labelledby="index-title">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="folio">§03</p>
+          <h2 id="index-title">Full Catalogue</h2>
+        </header>
+
+        <div class="index-controls">
+          <div class="filters" role="group" aria-label="Filter the catalogue">
+            <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter" data-filter="software" aria-pressed="false">Software</button>
+            <button type="button" class="filter" data-filter="client" aria-pressed="false">Client Work</button>
+            <button type="button" class="filter" data-filter="media" aria-pressed="false">Video &amp; Music</button>
+            <button type="button" class="filter" data-filter="quests" aria-pressed="false">Side Quests</button>
+          </div>
+          <p class="index-count" id="index-count" role="status">Showing 16 of 16 entries</p>
+        </div>
+
+        <div class="index-head" aria-hidden="true">
+          <span>Year</span><span>Name</span><span>What it is</span><span>Status</span><span></span>
+        </div>
+        <ol class="index">
+          <li class="row" data-cat="software"><a href="https://aspectshift.doughknee.com" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">AspectShift</span><span class="row__what">Windows 21:9 ↔&#xFE0E; 16:9 framing, OBS automation &amp; OLED Guard</span><span class="row__status">Shipped</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="software"><a href="https://myscrollr.com" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">Scrollr</span><span class="row__what">Live desktop ticker for sports scores, stocks, crypto &amp; feeds</span><span class="row__status">Active</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="media"><a href="https://open.spotify.com/album/49JdT2cFaWPtE6YrMJqQeA" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">Never More Sure (EP)</span><span class="row__what">6-track Pop / R&amp;B-Soul EP released as doughknee</span><span class="row__status">Out now</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="media"><a href="https://www.youtube.com/@uptimeyt" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">Uptime</span><span class="row__what">Scripted home-networking &amp; consumer tech YouTube channel</span><span class="row__status">Publishing</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="client"><a href="https://relentnet.com" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">RelentNet</span><span class="row__what">Nashville studio for web software &amp; technology stewardship</span><span class="row__status">Active</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="software"><a href="https://github.com/doughknee/cut-tracker" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">Sendline</span><span class="row__what">Offline Android nutrition &amp; cut tracker designed for climbers</span><span class="row__status">Open source</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="client"><a href="https://github.com/doughknee/cambridgebg" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">Cambridge Building Group</span><span class="row__what">Commercial construction site &amp; invoicing portal (RelentNet)</span><span class="row__status">Shipped</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="quests"><a href="https://github.com/doughknee/vencord-webcam-pro" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">Vencord Webcam Pro</span><span class="row__what">Discord userplugin to lock max webcam quality &amp; flip preview</span><span class="row__status">Open source</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="software"><a href="https://github.com/doughknee/uptime-coolify-sync" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">Uptime Coolify Sync</span><span class="row__what">Keeps Uptime Kuma monitors synced with Coolify deployments</span><span class="row__status">Open source</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="media"><a href="https://www.youtube.com/@donimacaroni" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">doughknee (YouTube)</span><span class="row__what">Unscripted personal channel &amp; diary episodes</span><span class="row__status">Personal</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="media"><a href="https://www.youtube.com/@doughkneemusic" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">doughknee Music (YouTube)</span><span class="row__what">Official lyric videos &amp; visual album releases</span><span class="row__status">Publishing</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="client"><a href="https://github.com/doughknee/home-court-tennis" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">Home Court Tennis</span><span class="row__what">Client site &amp; digital presence for Home Court Tennis</span><span class="row__status">Client build</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="client"><a href="https://github.com/doughknee/gluth-wright" target="_blank" rel="noopener noreferrer"><span class="row__year">2026</span><span class="row__name">Gluth Wright</span><span class="row__what">Nashville realty web build via RelentNet</span><span class="row__status">Client build</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="quests"><a href="https://queuepop.app" target="_blank" rel="noopener noreferrer"><span class="row__year">2025</span><span class="row__name">QueuePop</span><span class="row__what">League of Legends &amp; TFT queue notification bot</span><span class="row__status">Live</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="quests"><a href="https://github.com/doughknee/skinbattle.lol" target="_blank" rel="noopener noreferrer"><span class="row__year">2025</span><span class="row__name">SkinBattle.lol</span><span class="row__what">Head-to-head League of Legends skin matchup voting</span><span class="row__status">Open source</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+          <li class="row" data-cat="quests"><a href="https://github.com/doughknee/beagle-of-the-day" target="_blank" rel="noopener noreferrer"><span class="row__year">2025</span><span class="row__name">Beagle of the Day</span><span class="row__what">A small daily beagle web experiment because why not</span><span class="row__status">Running daily</span><span class="row__arrow" aria-hidden="true">↗&#xFE0E;</span></a></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- §04 Contact -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="folio">§04</p>
+          <h2 id="contact-title">Two inboxes. No contact form.</h2>
+        </header>
+
+        <div class="inboxes">
+          <div class="inbox">
+            <h3 class="meta">Studio &amp; Client Work</h3>
+            <a class="inbox__mail" href="mailto:brandon@relentnet.com">brandon@relentnet.com</a>
+            <p>Websites, custom software, workflow diagnostics, and hiring inquiries.</p>
+          </div>
+          <div class="inbox">
+            <h3 class="meta">Indie Apps &amp; Everything Else</h3>
+            <a class="inbox__mail" href="mailto:support@doughknee.com">support@doughknee.com</a>
+            <p>AspectShift, side projects, collabs, or just saying hi.</p>
+          </div>
+        </div>
+
+        <ul class="linkrow linkrow--strip" aria-label="Elsewhere">
+          <li><a href="https://github.com/doughknee" target="_blank" rel="noopener noreferrer">GitHub (@doughknee)</a></li>
+          <li><a href="https://github.com/RelentNet" target="_blank" rel="noopener noreferrer">GitHub (RelentNet)</a></li>
+          <li><a href="https://relentnet.com" target="_blank" rel="noopener noreferrer">RelentNet</a></li>
+          <li><a href="https://www.youtube.com/@uptimeyt" target="_blank" rel="noopener noreferrer">Uptime</a></li>
+          <li><a href="https://www.youtube.com/@donimacaroni" target="_blank" rel="noopener noreferrer">doughknee YT</a></li>
+          <li><a href="https://open.spotify.com/album/49JdT2cFaWPtE6YrMJqQeA" target="_blank" rel="noopener noreferrer">Spotify</a></li>
+          <li><a href="https://music.apple.com/us/album/never-more-sure-ep/6842599675" target="_blank" rel="noopener noreferrer">Apple Music</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon wrap">
+    <p>Set in Plus Jakarta Sans &amp; IBM Plex Mono · Paper #F6F3EC / Ink #151412 / Terracotta #B53C1B · Built by hand in Nashville, TN · © 2026 Brandon Harris</p>
+  </footer>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
