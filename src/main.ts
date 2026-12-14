@@ -98,12 +98,20 @@ for (const figure of all<HTMLElement>('[data-plate]')) {
       void show(trigger);
     });
     trigger.addEventListener('keydown', (event) => {
-      if (event.key !== ' ') return; // Enter already clicks a link; a button also answers to Space
+      if (event.key !== ' ') return; // Enter already clicks a link; Space matches native button (activate once on keyup)
       event.preventDefault();
+    });
+    trigger.addEventListener('keyup', (event) => {
+      if (event.key !== ' ') return;
       void show(trigger);
     });
-    // Warm the cache on first hover so the click usually swaps at once.
-    trigger.addEventListener('pointerenter', () => { new Image().src = trigger.dataset.plateSrc ?? trigger.href; }, { once: true });
+    // Warm the cache on genuine mouse hover only so mobile touch-scroll never downloads alternate plates.
+    let warmed = false;
+    trigger.addEventListener('pointerenter', (event) => {
+      if (warmed || event.pointerType !== 'mouse' || !window.matchMedia('(hover: hover)').matches) return;
+      warmed = true;
+      new Image().src = trigger.dataset.plateSrc ?? trigger.href;
+    });
   }
 }
 

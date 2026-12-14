@@ -675,6 +675,13 @@ html:not(.js) .theme-toggle { visibility: hidden; }
 .case__no, .case__note { color: var(--muted); }
 .case__note { font-size: 12px; }
 .case.is-active { background: var(--surface); box-shadow: inset 2px 0 0 var(--accent); }
+@media (forced-colors: active) {
+  .specimen.is-active,
+  .case.is-active {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
 .casebook__also {
   margin-top: 12px;
   font-family: var(--mono);

@@ -47,6 +47,7 @@
 
   <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="/media/portrait-640.webp" imagesrcset="/media/portrait-640.webp 640w, /media/portrait-1000.webp 1000w" imagesizes="(min-width: 1296px) 440px, (min-width: 768px) 36vw, 213px" fetchpriority="high">
   <link rel="stylesheet" href="/src/style.css">
 
   <script type="application/ld+json">
@@ -178,7 +179,7 @@
               <img data-plate-img src="/media/aspectshift-1400.webp"
                    srcset="/media/aspectshift-800.webp 800w, /media/aspectshift-1400.webp 1080w"
                    sizes="(min-width: 1296px) 892px, 75vw"
-                   width="1080" height="740" decoding="async"
+                   width="1080" height="740" loading="lazy" decoding="async"
                    alt="AspectShift's Quick Switch screen on Windows: a 3440×1440 monitor preview with 21:9 Native, 16:9 Centered and Readable Call modes, a global hotkey, and auto-switch rules for games and call apps.">
             </div>
             <div class="specimens" role="group" aria-label="AspectShift plates">
@@ -186,28 +187,28 @@
                  data-plate-src="/media/aspectshift-1400.webp"
                  data-plate-caption="PL. 02A — Quick Switch app (v1.7.0), Windows 11 live build."
                  data-plate-alt="AspectShift's Quick Switch screen on Windows: a 3440×1440 monitor preview with 21:9 Native, 16:9 Centered and Readable Call modes, a global hotkey, and auto-switch rules for games and call apps.">
-                <span class="specimen__thumb specimen__thumb--app"><img src="/media/aspectshift-thumb-app.webp" width="320" height="219" decoding="async" alt=""></span>
+                <span class="specimen__thumb specimen__thumb--app"><img src="/media/aspectshift-thumb-app.webp" width="320" height="219" loading="lazy" decoding="async" alt=""></span>
                 <span class="specimen__label"><span class="specimen__no">01</span> Quick Switch</span>
               </a>
               <a class="specimen" href="/media/aspectshift-broadcast-1400.webp" data-plate-target="aspectshift"
                  data-plate-src="/media/aspectshift-broadcast-1400.webp"
                  data-plate-caption="PL. 02B — Broadcast Terminal OBS pack (standby, privacy lock &amp; 21:9 switch)."
                  data-plate-alt="The Broadcast Terminal OBS pack, four dark scenes: an Operator Away standby screen, a Picture Muted privacy lock, a desktop layout with a live camera frame, and a 21:9 ultrawide switch card.">
-                <span class="specimen__thumb"><img src="/media/aspectshift-thumb-broadcast.webp" width="320" height="180" decoding="async" alt=""></span>
+                <span class="specimen__thumb"><img src="/media/aspectshift-thumb-broadcast.webp" width="320" height="180" loading="lazy" decoding="async" alt=""></span>
                 <span class="specimen__label"><span class="specimen__no">02</span> Broadcast Terminal</span>
               </a>
               <a class="specimen" href="/media/aspectshift-sideb-1400.webp" data-plate-target="aspectshift"
                  data-plate-src="/media/aspectshift-sideb-1400.webp"
                  data-plate-caption="PL. 02C — Side B OBS pack (warm cream &amp; terracotta intermission kit)."
                  data-plate-alt="The Side B OBS pack in cream, plum, terracotta and mustard stripes: a Flipping Sides intermission screen, a Private Session privacy screen, a desktop layout with a camera frame, and a 21:9 wide card.">
-                <span class="specimen__thumb"><img src="/media/aspectshift-thumb-sideb.webp" width="320" height="180" decoding="async" alt=""></span>
+                <span class="specimen__thumb"><img src="/media/aspectshift-thumb-sideb.webp" width="320" height="180" loading="lazy" decoding="async" alt=""></span>
                 <span class="specimen__label"><span class="specimen__no">03</span> Side B</span>
               </a>
               <a class="specimen" href="/media/aspectshift-fatal-1400.webp" data-plate-target="aspectshift"
                  data-plate-src="/media/aspectshift-fatal-1400.webp"
                  data-plate-caption="PL. 02D — Fatal Error OBS pack (cobalt BSOD standby &amp; privacy screens)."
                  data-plate-alt="The Fatal Error OBS pack in cobalt blue-screen style: a User Not Found standby screen, a Display Access Denied privacy screen, a desktop layout with a camera frame, and a 21:9 ultrawide switch card.">
-                <span class="specimen__thumb"><img src="/media/aspectshift-thumb-fatal.webp" width="320" height="180" decoding="async" alt=""></span>
+                <span class="specimen__thumb"><img src="/media/aspectshift-thumb-fatal.webp" width="320" height="180" loading="lazy" decoding="async" alt=""></span>
                 <span class="specimen__label"><span class="specimen__no">04</span> Fatal Error</span>
               </a>
             </div>
@@ -240,7 +241,7 @@
             <img src="/media/scrollr-1400.webp"
                  srcset="/media/scrollr-800.webp 800w, /media/scrollr-1400.webp 1400w"
                  sizes="(min-width: 1400px) 1400px, (min-width: 566px) 100vw, 566px"
-                 width="1400" height="238" decoding="async"
+                 width="1400" height="238" loading="lazy" decoding="async"
                  alt="The Scrollr ticker pinned as three rows: live NCAAF and NFL scores, then a GitHub feed of pull requests, with a local clock on the right.">
           </div>
           <figcaption class="wrap"><span class="plate__caption">PL. 03A — Scrollr ticker bar, dark theme, actual desktop capture.</span></figcaption>
@@ -251,7 +252,7 @@
             <li>
               <figure class="plate">
                 <a href="/media/scrollr-sports-960.webp" target="_blank" rel="noopener">
-                  <img src="/media/scrollr-sports-960.webp" width="960" height="572" loading="eager" decoding="async"
+                  <img src="/media/scrollr-sports-960.webp" width="960" height="572" loading="lazy" decoding="async"
                        alt="The Scrollr desktop app on its Sports source: MLB and NHL scoreboards in a dark two-column grid beside a sidebar of sources.">
                   <span class="sr-only">(opens the full-size capture)</span>
                 </a>
@@ -261,7 +262,7 @@
             <li>
               <figure class="plate">
                 <a href="/media/scrollr-catalog-960.webp" target="_blank" rel="noopener">
-                  <img src="/media/scrollr-catalog-960.webp" width="960" height="572" loading="eager" decoding="async"
+                  <img src="/media/scrollr-catalog-960.webp" width="960" height="572" loading="lazy" decoding="async"
                        alt="Scrollr's source catalog: cards for Finance, Sports, Fantasy, News, Clock, Timer, Weather and System Monitor, each marked Added.">
                   <span class="sr-only">(opens the full-size capture)</span>
                 </a>
@@ -271,7 +272,7 @@
             <li>
               <figure class="plate">
                 <a href="/media/scrollr-settings-960.webp" target="_blank" rel="noopener">
-                  <img src="/media/scrollr-settings-960.webp" width="960" height="572" loading="eager" decoding="async"
+                  <img src="/media/scrollr-settings-960.webp" width="960" height="572" loading="lazy" decoding="async"
                        alt="Scrollr's settings screen: the Tokyo Night theme, color mode, display size, font weight, window behaviour and in-app keyboard shortcuts.">
                   <span class="sr-only">(opens the full-size capture)</span>
                 </a>
@@ -304,7 +305,7 @@
             <!-- A fixed 16:10 frame driven by the casebook rows beside it (same link-to-switch upgrade as AspectShift). -->
             <figure class="plate" data-plate="relentnet">
               <img data-plate-img src="/media/relentnet-home-1400.webp"
-                   width="1400" height="875" decoding="async"
+                   width="1400" height="875" loading="lazy" decoding="async"
                    alt="The relentnet.com homepage: the headline Your business has outgrown its tools. We fix that., a Book a Call button, and a portrait of founder Brandon Harris.">
               <figcaption class="plate__caption">PL. 04A — RelentNet studio site · Nashville, TN (10,000+ admin hours automated).</figcaption>
             </figure>
