@@ -14,15 +14,15 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="doughknee">
   <meta property="og:url" content="https://doughknee.com/">
-  <meta property="og:title" content="Brandon Harris (doughknee) — The Studio Catalogue">
-  <meta property="og:description" content="Native desktop apps, web software, a Nashville studio, home-tech videos, and an EP. Everything Brandon Harris makes, in one catalogue.">
+  <meta property="og:title" content="Brandon Harris (doughknee) — Software, RelentNet, Uptime &amp; Music">
+  <meta property="og:description" content="Native desktop apps, custom business software, home-tech videos on Uptime, and an EP. Everything Brandon Harris makes, in one place.">
   <meta property="og:image" content="https://doughknee.com/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="doughknee — the studio catalogue of Brandon Harris">
+  <meta property="og:image:alt" content="doughknee.com — Brandon Harris: software, RelentNet, Uptime, and music">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Brandon Harris (doughknee) — The Studio Catalogue">
-  <meta name="twitter:description" content="Native desktop apps, web software, a Nashville studio, home-tech videos, and an EP. Everything Brandon Harris makes, in one catalogue.">
+  <meta name="twitter:title" content="Brandon Harris (doughknee) — Software, RelentNet, Uptime &amp; Music">
+  <meta name="twitter:description" content="Native desktop apps, custom business software, home-tech videos on Uptime, and an EP. Everything Brandon Harris makes, in one place.">
   <meta name="twitter:image" content="https://doughknee.com/og-image.png">
 
   <!-- Apply the saved or system theme before first paint, and mark the page as scripted. -->
@@ -134,7 +134,7 @@
         </div>
       </section>
 
-      <section class="tile hw as" data-cat="software" aria-labelledby="as-h">
+      <section class="tile hw as" id="work" data-cat="software" aria-labelledby="as-h">
         <div class="hd">
           <span class="idx" aria-hidden="true">01</span>
           <h2 id="as-h">AspectShift</h2>
@@ -156,7 +156,8 @@
           <button type="button" data-v="fatal" aria-pressed="false">Fatal Error</button>
         </div>
         <!-- Without JS the mode tabs are hidden, so the two scene packs are plain links to their captures. -->
-        <nav class="links nojs-only" aria-label="OBS scene packs">
+        <nav class="links nojs-only" aria-label="AspectShift captures">
+          <a href="/media/aspectshift-1400.webp">Quick Switch ↗&#xFE0E;</a>
           <a href="/media/aspectshift-broadcast-1400.webp">Broadcast pack ↗&#xFE0E;</a>
           <a href="/media/aspectshift-fatal-1400.webp">Fatal Error pack ↗&#xFE0E;</a>
         </nav>
@@ -190,7 +191,7 @@
       </section>
 
       <!-- Row 3 -->
-      <section class="tile stone nms" data-cat="media" aria-labelledby="nms-h">
+      <section class="tile stone nms" id="creative" data-cat="media" aria-labelledby="nms-h">
         <div class="nms-body">
           <div class="hd">
             <span class="idx" aria-hidden="true">03</span>
@@ -281,7 +282,7 @@
       </section>
 
       <!-- The tile itself is never filtered: only the build rows dim, so both inboxes stay reachable. -->
-      <section class="tile stone bl" aria-labelledby="bl-h">
+      <section class="tile stone bl" id="index" aria-labelledby="bl-h">
         <div class="hd">
           <span class="idx" aria-hidden="true">05</span>
           <h2 id="bl-h">Selected builds</h2>
@@ -292,7 +293,7 @@
           <li data-cat="software studio"><div class="row"><b>Helm PSA</b><span class="meta">Go · Postgres · TanStack · Private</span></div></li>
           <li data-cat="software"><div class="row"><b>Olvyx Play &amp; Jarvis</b><span class="meta">libmpv · Unraid LLM · Private</span></div></li>
         </ul>
-        <div class="inbox">
+        <div class="inbox" id="contact">
           <h2 class="lbl">Two inboxes</h2>
           <ul class="rows">
             <li>

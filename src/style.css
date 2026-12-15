@@ -253,8 +253,10 @@ h1 em { font-style: normal; }
 .seek::-webkit-slider-thumb { -webkit-appearance: none; width: 4px; height: 16px; margin-top: -7px; border-radius: 1px; background: var(--ink); }
 .seek::-moz-range-track { height: 2px; background: transparent; }
 .seek::-moz-range-thumb { width: 4px; height: 16px; border: 0; border-radius: 1px; background: var(--ink); }
-.seek:focus-visible { outline: none; }
-.scrub:has(:focus-visible) { outline: 2px solid var(--hair); outline-offset: 4px; }
+@supports selector(:has(*)) {
+  .seek:focus-visible { outline: none; }
+  .scrub:has(:focus-visible) { outline: 2px solid var(--hair); outline-offset: 4px; }
+}
 .err { grid-area: now; align-self: start; font: 500 14px/20px var(--sans); }
 .err:empty { display: none; }
 .player.failed .now { visibility: hidden; }

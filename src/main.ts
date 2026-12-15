@@ -115,18 +115,32 @@ const belt = one<HTMLElement>('#belt');
 const track = one<HTMLElement>('#track');
 let feed = 'sports';
 let roll: Animation | undefined;
+let feedTimer = 0;
+let simTimer = 0;
+let tickerUserPaused = false;
+let tickerHovered = false;
+let tickerFocused = false;
+
+function syncTickerPlayState(): void {
+  if (!roll) return;
+  if (tickerUserPaused || tickerHovered || tickerFocused) roll.pause();
+  else roll.play();
+}
 
 function buildTicker(): void {
   const lap = FEEDS[feed].map((cell, index) => `<div class="tk" data-k="${index}">${cell()}</div>`).join('');
   track.innerHTML = lap;
   const lapWidth = track.getBoundingClientRect().width;
   if (!lapWidth) return; // filtered out or not laid out yet; the next resize or theme change rebuilds
+  roll?.cancel();
+  if (calm.matches) {
+    roll = undefined;
+    return; // reduced motion: keep a single non-duplicated lap for clean horizontal scrolling
+  }
   // Enough extra laps that the belt never shows a gap. Only the first lap is read aloud.
   track.innerHTML = lap + lap.replaceAll('class="tk"', 'class="tk" aria-hidden="true"').repeat(Math.ceil(belt.clientWidth / lapWidth));
-  roll?.cancel();
-  roll = calm.matches
-    ? undefined
-    : track.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${-lapWidth}px)` }], { duration: (lapWidth / 44) * 1000, iterations: Infinity });
+  roll = track.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${-lapWidth}px)` }], { duration: (lapWidth / 44) * 1000, iterations: Infinity });
+  syncTickerPlayState();
 }
 function redraw(name: string, index: number): void {
   if (feed !== name) return;
@@ -134,16 +148,59 @@ function redraw(name: string, index: number): void {
 }
 
 tabs('#feeds', (value) => {
+  window.clearTimeout(feedTimer);
   track.style.opacity = '0';
-  window.setTimeout(() => {
+  feedTimer = window.setTimeout(() => {
     feed = value; // set here, not on the press: a tick during the fade must not draw the new feed into the old cells
+    belt.scrollLeft = 0;
     buildTicker();
     track.style.opacity = '1';
   }, 150);
 });
-belt.addEventListener('pointerenter', () => roll?.pause());
-belt.addEventListener('pointerleave', () => roll?.play());
-buildTicker();
+
+belt.tabIndex = 0; // keyboard-reachable in both motion modes: focus pauses the belt, Space/Enter toggles pause
+belt.addEventListener('pointerenter', () => { tickerHovered = true; syncTickerPlayState(); });
+belt.addEventListener('pointerleave', () => { tickerHovered = false; syncTickerPlayState(); });
+belt.addEventListener('focusin', () => { tickerFocused = true; syncTickerPlayState(); });
+belt.addEventListener('focusout', () => { tickerFocused = false; syncTickerPlayState(); });
+belt.addEventListener('keydown', (event) => {
+  if (calm.matches || (event.key !== ' ' && event.key !== 'Enter') || event.repeat) return;
+  event.preventDefault();
+  tickerUserPaused = !tickerUserPaused;
+  syncTickerPlayState();
+  announce(tickerUserPaused ? 'Scrollr ticker paused' : 'Scrollr ticker resumed');
+});
+
+function syncMotion(): void {
+  window.clearInterval(simTimer);
+  simTimer = 0;
+  buildTicker();
+  if (!calm.matches) {
+    simTimer = window.setInterval(() => { // clocks run, and now and then a score or a price moves
+      SPORTS.forEach((g, index) => {
+        if (g.left === null) return;
+        g.left = g.left > 0 ? g.left - 1 : 300;
+        redraw('sports', index);
+      });
+      if (Math.random() < 0.5) {
+        const index = Math.floor(Math.random() * MARKETS.length);
+        const drift = (Math.random() - 0.47) * 0.12;
+        MARKETS[index].price *= 1 + drift / 100;
+        MARKETS[index].change += drift;
+        redraw('markets', index);
+      }
+      if (Math.random() < 0.08) {
+        const live = SPORTS.filter((g) => g.left !== null);
+        const g = live[Math.floor(Math.random() * live.length)];
+        const scored = g.points[Math.floor(Math.random() * g.points.length)];
+        if (Math.random() < 0.5) g.awayPts += scored;
+        else g.homePts += scored; // drawn by the next clock tick
+      }
+    }, 1000);
+  }
+}
+syncMotion();
+calm.addEventListener('change', syncMotion);
 void document.fonts.ready.then(buildTicker);
 let beltWidth = belt.clientWidth;
 new ResizeObserver(() => {
@@ -151,32 +208,6 @@ new ResizeObserver(() => {
   beltWidth = belt.clientWidth;
   buildTicker();
 }).observe(belt);
-
-if (calm.matches) {
-  belt.tabIndex = 0; // no motion: the belt is a plain strip you can scroll, so it has to take keyboard focus
-} else {
-  window.setInterval(() => { // clocks run, and now and then a score or a price moves
-    SPORTS.forEach((g, index) => {
-      if (g.left === null) return;
-      g.left = g.left > 0 ? g.left - 1 : 300;
-      redraw('sports', index);
-    });
-    if (Math.random() < 0.5) {
-      const index = Math.floor(Math.random() * MARKETS.length);
-      const drift = (Math.random() - 0.47) * 0.12;
-      MARKETS[index].price *= 1 + drift / 100;
-      MARKETS[index].change += drift;
-      redraw('markets', index);
-    }
-    if (Math.random() < 0.08) {
-      const live = SPORTS.filter((g) => g.left !== null);
-      const g = live[Math.floor(Math.random() * live.length)];
-      const scored = g.points[Math.floor(Math.random() * g.points.length)];
-      if (Math.random() < 0.5) g.awayPts += scored;
-      else g.homePts += scored; // drawn by the next clock tick
-    }
-  }, 1000);
-}
 
 // ---------- Scrollr recording: nothing downloads until Watch app is pressed ----------
 
@@ -210,23 +241,28 @@ function setTheme(theme: string): void {
   else paintTheme(theme);
 }
 
+let chosenTheme: string | null = null;
+try {
+  const saved = localStorage.getItem('theme');
+  if (saved === 'light' || saved === 'dark') chosenTheme = saved;
+} catch {
+  // Private mode: stay null until the visitor explicitly clicks the toggle.
+}
+
 themeButton.addEventListener('click', () => {
   const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  chosenTheme = next;
   try {
     localStorage.setItem('theme', next);
   } catch {
-    // Private mode: the choice just lasts for this visit.
+    // Private mode: chosenTheme still preserves the explicit choice for this visit.
   }
   setTheme(next);
   announce(next === 'dark' ? 'Obsidian theme on' : 'Daylight theme on');
 });
 // Until the visitor picks a theme, keep following the system.
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
-  try {
-    if (localStorage.getItem('theme')) return;
-  } catch {
-    // No storage: keep following the system.
-  }
+  if (chosenTheme) return;
   setTheme(event.matches ? 'dark' : 'light');
 });
 paintTheme(root.dataset.theme ?? 'light');
@@ -238,14 +274,20 @@ async function copyText(text: string): Promise<boolean> {
     await navigator.clipboard.writeText(text);
     return true;
   } catch { // framed pages and older browsers
+    const active = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const area = document.createElement('textarea');
     area.value = text;
     area.style.cssText = 'position:fixed;opacity:0';
-    document.body.append(area);
-    area.select();
-    const copied = document.execCommand('copy');
-    area.remove();
-    return copied;
+    try {
+      document.body.append(area);
+      area.select();
+      return document.execCommand('copy');
+    } catch {
+      return false;
+    } finally {
+      area.remove();
+      active?.focus({ preventScroll: true });
+    }
   }
 }
 for (const button of all<HTMLButtonElement>('[data-copy]')) {
@@ -295,6 +337,9 @@ async function setMode(mode: string): Promise<void> {
 }
 const pressMode = tabs('#modes', (mode) => void setMode(mode));
 window.addEventListener('keydown', (event) => { // the app's real hotkey works on its tile too
+  if (event.repeat || event.defaultPrevented || event.isComposing || event.getModifierState('AltGraph')) return;
+  const target = event.target as HTMLElement | null;
+  if (target && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))) return;
   if (!(event.ctrlKey && event.altKey && event.code === 'Digit9') || stage.closest('.off')) return;
   event.preventDefault();
   void setMode(stage.dataset.mode === 'wide' ? 'std' : 'wide');
@@ -339,6 +384,18 @@ const time = one<HTMLElement>('#time');
 const playerError = one<HTMLElement>('#err'); // aria-live
 const album = one<HTMLElement>('.nms');
 let hadLoadError = false;
+let rafId = 0;
+
+function effectiveDuration(): number {
+  return Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : CLIP_SECONDS;
+}
+
+function stopFollow(): void {
+  if (rafId) {
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+  }
+}
 
 function showPlayerError(message: string): void {
   playerError.textContent = message;
@@ -346,34 +403,36 @@ function showPlayerError(message: string): void {
 }
 
 function syncPlayer(): void {
-  const length = Number.isFinite(audio.duration) ? audio.duration : CLIP_SECONDS;
-  const at = Math.min(audio.currentTime, length);
-  const playing = !audio.paused && !audio.ended;
+  const length = effectiveDuration();
+  const at = Math.max(0, Math.min(audio.currentTime || 0, length));
+  const playing = !audio.paused && !audio.ended && !hadLoadError && !audio.error;
   album.classList.toggle('playing', playing); // the record slides out of the sleeve while it plays
   playButton.classList.toggle('on', playing);
   playButton.setAttribute('aria-label', playing ? 'Pause preview' : 'Play 20-second preview of Not Going Anywhere');
-  time.textContent = `${mmss(at)} / ${mmss(CLIP_SECONDS)}`;
+  time.textContent = `${mmss(at)} / ${mmss(length)}`;
+  seek.max = String(length);
   seek.value = String(at);
-  seek.setAttribute('aria-valuetext', `${mmss(at)} of ${mmss(CLIP_SECONDS)}`);
+  seek.setAttribute('aria-valuetext', `${mmss(at)} of ${mmss(length)}`);
   fill.style.setProperty('--p', String(Math.min(at / length, 1)));
 }
 // timeupdate only fires about four times a second; this keeps the bar smooth while playing.
 function follow(): void {
+  rafId = 0;
   syncPlayer();
-  if (!audio.paused) requestAnimationFrame(follow);
+  if (!audio.paused && !audio.ended && !hadLoadError && !audio.error) rafId = requestAnimationFrame(follow);
 }
 
 playButton.addEventListener('click', () => {
-  if (!audio.paused) {
+  // Retry a failed file first, on a real press, before the ordinary pause branch.
+  if (hadLoadError || audio.error) {
+    hadLoadError = false;
+    showPlayerError('');
+    audio.load();
+  } else if (!audio.paused) {
     audio.pause();
     return;
   }
   showPlayerError('');
-  // Retry a failed file only here, on a real press, never from inside the error listener.
-  if (hadLoadError || audio.error) {
-    hadLoadError = false;
-    audio.load();
-  }
   // play() is called synchronously inside the click so iOS Safari counts it as a user gesture.
   audio.play().catch((error: unknown) => {
     // AbortError only means pause() won the race, and a broken file reports through the 'error' event below.
@@ -383,7 +442,7 @@ playButton.addEventListener('click', () => {
 });
 
 function seekTo(seconds: number): void {
-  audio.currentTime = Math.max(0, Math.min(seconds, CLIP_SECONDS));
+  audio.currentTime = Math.max(0, Math.min(seconds, effectiveDuration()));
   syncPlayer();
 }
 seek.addEventListener('input', () => seekTo(Number(seek.value)));
@@ -396,18 +455,23 @@ seek.addEventListener('keydown', (event) => {
   seekTo(audio.currentTime + step);
 });
 
-for (const type of ['pause', 'timeupdate', 'seeked', 'loadedmetadata', 'emptied']) audio.addEventListener(type, syncPlayer);
+for (const type of ['timeupdate', 'seeked', 'loadedmetadata']) audio.addEventListener(type, syncPlayer);
+for (const type of ['pause', 'emptied']) audio.addEventListener(type, () => { stopFollow(); syncPlayer(); });
 audio.addEventListener('play', () => {
   hadLoadError = false;
   showPlayerError('');
+  stopFollow();
   follow();
 });
 audio.addEventListener('ended', () => {
+  stopFollow();
   audio.currentTime = 0; // rewind so the record slides home
   syncPlayer();
 });
 audio.addEventListener('error', () => {
+  stopFollow();
   hadLoadError = true;
+  audio.pause();
   showPlayerError('Couldn’t load the preview.');
   syncPlayer();
 });
