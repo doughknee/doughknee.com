@@ -1,4 +1,4 @@
-// Progressive enhancement only: the page reads and navigates fine without this file.
+// Progressive enhancement only: the page reads and every link works without this file.
 
 const root = document.documentElement;
 const one = <T extends Element>(selector: string): T => {
@@ -8,299 +8,368 @@ const one = <T extends Element>(selector: string): T => {
 };
 const all = <T extends Element>(selector: string): T[] => [...document.querySelectorAll<T>(selector)];
 
-// ---------- Theme ----------
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+const say = one<HTMLElement>('#say');
+// Clear first so saying the same thing twice (copying the same address again) is still announced.
+const announce = (message: string): void => {
+  say.textContent = '';
+  requestAnimationFrame(() => (say.textContent = message));
+};
 
-const themeToggle = one<HTMLButtonElement>('.theme-toggle');
-const themeColor = one<HTMLMetaElement>('#theme-color-meta');
+// ---------- Images: the portrait gets the connection to itself, then everything else loads at once ----------
 
-function syncTheme(): void {
-  const dark = root.dataset.theme === 'dark';
-  themeToggle.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
-  themeColor.content = dark ? '#151412' : '#F6F3EC';
+const portrait = one<HTMLImageElement>('.id-photo img');
+const releaseImages = (): void => {
+  for (const img of all<HTMLImageElement>('img[loading="lazy"]')) img.loading = 'eager';
+};
+if (portrait.complete) releaseImages();
+else for (const type of ['load', 'error']) portrait.addEventListener(type, releaseImages, { once: true });
+
+// One behaviour for every text switch. Returns a function that sets the pressed button from code.
+function tabs(selector: string, onPick: (value: string) => void): (value: string) => void {
+  const group = one<HTMLElement>(selector);
+  const buttons = [...group.querySelectorAll<HTMLButtonElement>('button')];
+  const press = (value: string): void => {
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.v === value));
+  };
+  group.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest<HTMLButtonElement>('button');
+    if (!button || button.getAttribute('aria-pressed') === 'true') return;
+    press(button.dataset.v ?? '');
+    onPick(button.dataset.v ?? '');
+  });
+  return press;
 }
 
-themeToggle.addEventListener('click', () => {
-  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  const apply = (): void => {
-    root.dataset.theme = next;
-    syncTheme();
+// Swap an <img> only once the next file has decoded, so the old picture never blanks. The newest request wins.
+function swapper(img: HTMLImageElement): (src: string, alt: string) => Promise<'shown' | 'failed' | 'stale'> {
+  let generation = 0;
+  return async (src, alt) => {
+    const request = ++generation;
+    if (new URL(src, location.href).href !== img.src) {
+      const next = new Image();
+      next.src = src;
+      try {
+        await next.decode();
+      } catch {
+        if (request !== generation) return 'stale';
+        announce('That image could not load. Still showing the previous one.');
+        return 'failed';
+      }
+      if (request !== generation) return 'stale';
+      img.src = src; // the box is fixed in CSS, so this is one paint and no layout
+      if (!calm.matches) img.animate([{ opacity: 0.3 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
+    }
+    img.alt = alt;
+    return 'shown';
   };
+}
+
+// ---------- Scrollr ticker: demo data that ticks like the real feed ----------
+
+type Game = { league: string; away: string; awayPts: number; home: string; homePts: number; period: string; left: number | null; points: number[] };
+const game = (league: string, away: string, awayPts: number, home: string, homePts: number, period: string, left: number | null, points: number[] = []): Game =>
+  ({ league, away, awayPts, home, homePts, period, left, points });
+
+const SPORTS: Game[] = [
+  game('NFL', 'TEN', 20, 'IND', 17, 'Q4', 134, [3, 7]),
+  game('NHL', 'NSH', 3, 'DAL', 2, 'P3', 522, [1]),
+  game('NBA', 'MEM', 98, 'DEN', 101, 'Q4', 331, [2, 3]),
+  game('NCAAM', 'VANDY', 64, 'UK', 61, '2H', 190, [2, 3]),
+  game('NBA', 'BOS', 112, 'NYK', 108, 'Final', null),
+  game('NHL', 'COL', 1, 'MIN', 1, 'P2', 665, [1]),
+];
+const MARKETS: { symbol: string; price: number; change: number }[] = [
+  { symbol: 'BTC', price: 104212.4, change: 1.82 },
+  { symbol: 'ETH', price: 3912.15, change: 0.94 },
+  { symbol: 'SOL', price: 238.4, change: -1.1 },
+  { symbol: 'NVDA', price: 142.6, change: -0.42 },
+  { symbol: 'AAPL', price: 251.12, change: 0.31 },
+  { symbol: 'SPY', price: 604.88, change: 0.18 },
+];
+const PULLS: [repo: string, title: string, status: string][] = [
+  ['myscrollr #470', 'The band: edge bar, name and page pills replace the pager', 'Review requested'],
+  ['scrollr-api #212', 'Rate limit: hold the budget until GitHub’s reset', 'Checks 5/5'],
+  ['aspectshift #188', 'Stream Deck: one action per display mode', 'Merged'],
+  ['helm #96', 'Tickets: SLA timers move into Postgres', 'CI running'],
+];
+
+const mmss = (seconds: number): string => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+const side = (team: string, points: number, behind: boolean): string =>
+  `<span${behind ? ' class="lo"' : ''}><span class="t">${team}</span><b>${points}</b></span>`;
+const price = (value: number): string => value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+// Each feed is a list of cells; a cell is re-rendered on its own when its numbers move.
+const FEEDS: Record<string, (() => string)[]> = {
+  sports: SPORTS.map((g) => () =>
+    `<i>${g.league}</i><span class="two">${side(g.away, g.awayPts, g.awayPts < g.homePts)}${side(g.home, g.homePts, g.homePts < g.awayPts)}</span>` +
+    `<span class="two st"><span>${g.period}</span><span>${g.left === null ? '&nbsp;' : mmss(g.left)}</span></span>`),
+  markets: MARKETS.map((m) => () =>
+    `<span class="two"><span class="t">${m.symbol}</span><span class="lo">24h</span></span>` +
+    `<span class="two px"><span><b>${price(m.price)}</b></span><span${m.change < 0 ? ' class="lo"' : ''}><b>${m.change < 0 ? '-' : '+'}${Math.abs(m.change).toFixed(2)}%</b></span></span>`),
+  github: PULLS.map(([repo, title, status]) => () =>
+    `<i>PR</i><span class="two"><span class="t">${title}</span><span class="lo">${repo} · ${status}</span></span>`),
+};
+
+const belt = one<HTMLElement>('#belt');
+const track = one<HTMLElement>('#track');
+let feed = 'sports';
+let roll: Animation | undefined;
+
+function buildTicker(): void {
+  const lap = FEEDS[feed].map((cell, index) => `<div class="tk" data-k="${index}">${cell()}</div>`).join('');
+  track.innerHTML = lap;
+  const lapWidth = track.getBoundingClientRect().width;
+  if (!lapWidth) return; // filtered out or not laid out yet; the next resize or theme change rebuilds
+  // Enough extra laps that the belt never shows a gap. Only the first lap is read aloud.
+  track.innerHTML = lap + lap.replaceAll('class="tk"', 'class="tk" aria-hidden="true"').repeat(Math.ceil(belt.clientWidth / lapWidth));
+  roll?.cancel();
+  roll = calm.matches
+    ? undefined
+    : track.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${-lapWidth}px)` }], { duration: (lapWidth / 44) * 1000, iterations: Infinity });
+}
+function redraw(name: string, index: number): void {
+  if (feed !== name) return;
+  for (const cell of track.querySelectorAll(`[data-k="${index}"]`)) cell.innerHTML = FEEDS[name][index]();
+}
+
+tabs('#feeds', (value) => {
+  track.style.opacity = '0';
+  window.setTimeout(() => {
+    feed = value; // set here, not on the press: a tick during the fade must not draw the new feed into the old cells
+    buildTicker();
+    track.style.opacity = '1';
+  }, 150);
+});
+belt.addEventListener('pointerenter', () => roll?.pause());
+belt.addEventListener('pointerleave', () => roll?.play());
+buildTicker();
+void document.fonts.ready.then(buildTicker);
+let beltWidth = belt.clientWidth;
+new ResizeObserver(() => {
+  if (belt.clientWidth === beltWidth) return;
+  beltWidth = belt.clientWidth;
+  buildTicker();
+}).observe(belt);
+
+if (calm.matches) {
+  belt.tabIndex = 0; // no motion: the belt is a plain strip you can scroll, so it has to take keyboard focus
+} else {
+  window.setInterval(() => { // clocks run, and now and then a score or a price moves
+    SPORTS.forEach((g, index) => {
+      if (g.left === null) return;
+      g.left = g.left > 0 ? g.left - 1 : 300;
+      redraw('sports', index);
+    });
+    if (Math.random() < 0.5) {
+      const index = Math.floor(Math.random() * MARKETS.length);
+      const drift = (Math.random() - 0.47) * 0.12;
+      MARKETS[index].price *= 1 + drift / 100;
+      MARKETS[index].change += drift;
+      redraw('markets', index);
+    }
+    if (Math.random() < 0.08) {
+      const live = SPORTS.filter((g) => g.left !== null);
+      const g = live[Math.floor(Math.random() * live.length)];
+      const scored = g.points[Math.floor(Math.random() * g.points.length)];
+      if (Math.random() < 0.5) g.awayPts += scored;
+      else g.homePts += scored; // drawn by the next clock tick
+    }
+  }, 1000);
+}
+
+// ---------- Scrollr recording: nothing downloads until Watch app is pressed ----------
+
+const strip = one<HTMLElement>('#strip');
+const watch = one<HTMLButtonElement>('#watch');
+const reel = one<HTMLVideoElement>('#reel video');
+watch.addEventListener('click', () => {
+  const open = strip.classList.toggle('open');
+  watch.classList.toggle('on', open);
+  watch.setAttribute('aria-expanded', String(open));
+  if (open) reel.play().catch(() => {});
+  else reel.pause();
+});
+reel.addEventListener('error', () => announce('The Scrollr recording could not load. It is on myscrollr.com.'));
+
+// ---------- Theme: Daylight Desk and True Black Architectural ----------
+
+const themeButton = one<HTMLButtonElement>('#theme');
+const themeColor = one<HTMLMetaElement>('#theme-color-meta');
+
+function paintTheme(theme: string): void {
+  const dark = theme === 'dark';
+  root.dataset.theme = dark ? 'dark' : 'light';
+  themeColor.content = dark ? '#050506' : '#F3F1EC';
+  themeButton.setAttribute('aria-label', dark ? 'Switch to Daylight, the light theme' : 'Switch to Obsidian, the dark theme');
+  buildTicker(); // ticker cells are stacked in one theme and inline in the other, so the lap length changes
+}
+function setTheme(theme: string): void {
+  // Crossfade the two systems where the browser can; otherwise, and for reduced motion, switch at once.
+  if (document.startViewTransition && !calm.matches) document.startViewTransition(() => paintTheme(theme));
+  else paintTheme(theme);
+}
+
+themeButton.addEventListener('click', () => {
+  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
   try {
     localStorage.setItem('theme', next);
   } catch {
     // Private mode: the choice just lasts for this visit.
   }
-  // Crossfade the two themes where the browser can; otherwise switch instantly.
-  if (document.startViewTransition) document.startViewTransition(apply);
-  else apply();
+  setTheme(next);
+  announce(next === 'dark' ? 'Obsidian theme on' : 'Daylight theme on');
 });
-syncTheme();
-
-// ---------- Mobile menu (native <details>; this only adds the closing behaviour) ----------
-
-const menu = one<HTMLDetailsElement>('.menu');
-menu.addEventListener('click', (event) => {
-  if ((event.target as Element).closest('a')) menu.open = false;
+// Until the visitor picks a theme, keep following the system.
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
+  try {
+    if (localStorage.getItem('theme')) return;
+  } catch {
+    // No storage: keep following the system.
+  }
+  setTheme(event.matches ? 'dark' : 'light');
 });
-document.addEventListener('click', (event) => {
-  if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
-});
-document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape' || !menu.open) return;
-  menu.open = false;
-  menu.querySelector('summary')?.focus();
-});
+paintTheme(root.dataset.theme ?? 'light');
 
-// ---------- §01 plate switchers: links to full-size plates become in-place switches ----------
+// ---------- Copy buttons ----------
 
-const plateStatus = one<HTMLElement>('#plate-status');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-for (const figure of all<HTMLElement>('[data-plate]')) {
-  const img = figure.querySelector<HTMLImageElement>('[data-plate-img]');
-  const caption = figure.querySelector<HTMLElement>('.plate__caption');
-  const triggers = all<HTMLAnchorElement>(`[data-plate-target="${figure.dataset.plate}"]`);
-  if (!img || !caption) continue;
-  let generation = 0; // rapid clicks: only the newest request may touch the plate
-
-  const show = async (trigger: HTMLAnchorElement): Promise<void> => {
-    const req = ++generation;
-    const { plateSrc = trigger.href, plateAlt = '', plateCaption = '' } = trigger.dataset;
-    const next = new Image();
-    next.src = plateSrc;
-    try {
-      await next.decode(); // the current plate stays on screen until the next one is fully decoded
-    } catch {
-      if (req === generation) plateStatus.textContent = 'That plate could not load. Still showing the previous one.';
+async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch { // framed pages and older browsers
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(area);
+    area.select();
+    const copied = document.execCommand('copy');
+    area.remove();
+    return copied;
+  }
+}
+for (const button of all<HTMLButtonElement>('[data-copy]')) {
+  let timer = 0;
+  button.addEventListener('click', async () => {
+    const text = button.dataset.copy ?? '';
+    if (!(await copyText(text))) {
+      location.href = `mailto:${text}`; // nothing could copy: open the mail app instead of failing silently
       return;
     }
-    if (req !== generation) return;
-    // The box is fixed in CSS, so the swap is one paint and no layout.
-    img.removeAttribute('srcset'); // otherwise the first plate's srcset would keep winning over src
-    img.removeAttribute('sizes');
-    img.src = plateSrc;
-    img.alt = plateAlt;
-    caption.textContent = plateCaption;
-    for (const other of triggers) {
-      other.classList.toggle('is-active', other === trigger);
-      other.setAttribute('aria-pressed', String(other === trigger));
-    }
-    plateStatus.textContent = `Showing ${plateCaption}`;
-    if (!reducedMotion.matches) img.animate([{ opacity: 0.3 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
-  };
+    button.classList.add('on');
+    announce(`Copied ${text}`);
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => button.classList.remove('on'), 1600);
+  });
+}
 
-  for (const trigger of triggers) {
-    trigger.setAttribute('role', 'button');
-    trigger.setAttribute('aria-pressed', String(trigger.classList.contains('is-active')));
-    trigger.addEventListener('click', (event) => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; // still a real link: open the plate in a new tab
-      event.preventDefault();
-      void show(trigger);
-    });
-    trigger.addEventListener('keydown', (event) => {
-      if (event.key !== ' ') return; // Enter already clicks a link; Space matches native button (activate once on keyup)
-      event.preventDefault();
-    });
-    trigger.addEventListener('keyup', (event) => {
-      if (event.key !== ' ') return;
-      void show(trigger);
-    });
-    // Warm the cache on genuine mouse hover only so mobile touch-scroll never downloads alternate plates.
-    let warmed = false;
-    trigger.addEventListener('pointerenter', (event) => {
-      if (warmed || event.pointerType !== 'mouse' || !window.matchMedia('(hover: hover)').matches) return;
-      warmed = true;
-      new Image().src = trigger.dataset.plateSrc ?? trigger.href;
-    });
+// ---------- AspectShift monitor ----------
+
+const APP_ALT = 'AspectShift’s Quick Switch screen on Windows: a 3440×1440 monitor preview with 21:9 Native, 16:9 Centered and Readable Call modes, a global hotkey, and auto-switch rules for games and call apps.';
+const MODES: Record<string, { src: string; alt: string; say: string }> = {
+  wide: { src: '/media/aspectshift-1400.webp', alt: APP_ALT, say: '21:9 native, 3440 by 1440' },
+  std: { src: '/media/aspectshift-1400.webp', alt: APP_ALT, say: '16:9, 2560 by 1440, side pixels off' },
+  broadcast: {
+    src: '/media/aspectshift-broadcast-1400.webp',
+    alt: 'The Broadcast Terminal OBS pack, four dark scenes: an Operator Away standby screen, a Picture Muted privacy lock, a desktop layout with a live camera frame, and a 21:9 ultrawide switch card.',
+    say: 'OBS pack: Broadcast Terminal',
+  },
+  fatal: {
+    src: '/media/aspectshift-fatal-1400.webp',
+    alt: 'The Fatal Error OBS pack in cobalt blue-screen style: a User Not Found standby screen, a Display Access Denied privacy screen, a desktop layout with a camera frame, and a 21:9 ultrawide switch card.',
+    say: 'OBS pack: Fatal Error',
+  },
+};
+const stage = one<HTMLElement>('#stage');
+const showStage = swapper(one<HTMLImageElement>('#stage-img'));
+
+async function setMode(mode: string): Promise<void> {
+  pressMode(mode);
+  const result = await showStage(MODES[mode].src, MODES[mode].alt);
+  if (result === 'shown') {
+    stage.dataset.mode = mode;
+    announce(MODES[mode].say);
+  } else if (result === 'failed') {
+    pressMode(stage.dataset.mode ?? 'wide');
   }
 }
+const pressMode = tabs('#modes', (mode) => void setMode(mode));
+window.addEventListener('keydown', (event) => { // the app's real hotkey works on its tile too
+  if (!(event.ctrlKey && event.altKey && event.code === 'Digit9') || stage.closest('.off')) return;
+  event.preventDefault();
+  void setMode(stage.dataset.mode === 'wide' ? 'std' : 'wide');
+});
 
-// ---------- Plate lightbox: links to full-size plates open in one native <dialog> ----------
-// showModal() brings the focus trap and Escape for free. Without this script every tile is still a plain image link.
+// ---------- RelentNet screenshots ----------
 
-const plateLinks = all<HTMLAnchorElement>('[data-lightbox-group]');
-let lightbox: HTMLDialogElement | undefined;
-let plates: HTMLAnchorElement[] = [];
-let plateIndex = 0;
-let plateOpener: HTMLAnchorElement | undefined;
-let lightboxGen = 0;
-
-function buildLightbox(): HTMLDialogElement {
-  document.body.insertAdjacentHTML(
-    'beforeend',
-    `<dialog class="lightbox" id="plate-lightbox" aria-label="Plate viewer" aria-describedby="lightbox-caption">
-      <div class="lightbox__panel">
-        <div class="lightbox__frame">
-          <img class="lightbox__img" alt="" decoding="async">
-          <p class="lightbox__error" hidden>Could not load plate. <a class="lightbox__direct" target="_blank" rel="noopener">Open image directly ↗&#xFE0E;</a></p>
-        </div>
-        <div class="plate__caption lightbox__captions"><p class="lightbox__caption" id="lightbox-caption" aria-live="polite"></p></div>
-        <div class="lightbox__bar">
-          <button type="button" data-step="-1"><span aria-hidden="true">←&#xFE0E;&nbsp;</span>Prev</button>
-          <p class="lightbox__count"></p>
-          <button type="button" data-step="1">Next<span aria-hidden="true">&nbsp;→&#xFE0E;</span></button>
-          <button type="button" class="lightbox__close" autofocus>Close<span aria-hidden="true">&nbsp;×</span></button>
-        </div>
-      </div>
-    </dialog>`,
-  );
-  const dialog = one<HTMLDialogElement>('#plate-lightbox');
-  dialog.addEventListener('click', (event) => {
-    const target = event.target as Element;
-    const step = target.closest<HTMLElement>('[data-step]');
-    if (step) showPlate(plateIndex + Number(step.dataset.step));
-    else if (target === dialog || target.closest('.lightbox__close')) dialog.close(); // target === dialog: the backdrop
-  });
-  dialog.addEventListener('keydown', (event) => {
-    if (event.altKey || event.ctrlKey || event.metaKey) return; // leave browser shortcuts such as Alt+Left alone
-    if (event.key === 'ArrowLeft') showPlate(plateIndex - 1);
-    if (event.key === 'ArrowRight') showPlate(plateIndex + 1);
-  });
-  // Browsers that do not focus a clicked link (Safari) would otherwise drop focus at the top of the page.
-  dialog.addEventListener('close', () => {
-    if (dialog.open) return; // ignore stale close events if the viewer already reopened
-    root.classList.remove('is-lightbox-open');
-    plateOpener?.focus({ preventScroll: true });
-  });
-  return dialog;
-}
-
-function showPlate(index: number): void {
-  plateIndex = (index + plates.length) % plates.length;
-  const link = plates[plateIndex];
-  const thumb = link.querySelector('img');
-  const img = one<HTMLImageElement>('.lightbox__img');
-  const errBox = one<HTMLElement>('.lightbox__error');
-  const direct = one<HTMLAnchorElement>('.lightbox__direct');
-  const req = ++lightboxGen;
-
-  one('.lightbox__caption').textContent = link.dataset.lightboxCaption ?? '';
-  one('.lightbox__count').textContent = `${plateIndex + 1} / ${plates.length}`;
-  errBox.hidden = true;
-  direct.href = link.href;
-
-  const loader = new Image();
-  loader.src = link.href;
-  img.classList.add('is-loading');
-  loader.decode().then(() => {
-    if (req !== lightboxGen) return;
-    img.src = link.href;
-    img.alt = thumb?.alt ?? '';
-    img.classList.remove('is-loading');
-  }).catch(() => {
-    if (req !== lightboxGen) return;
-    img.removeAttribute('src');
-    img.alt = '';
-    img.classList.add('is-loading');
-    errBox.hidden = false;
-  });
-}
-
-function openLightbox(link: HTMLAnchorElement): void {
-  lightbox ??= buildLightbox();
-  plates = plateLinks.filter((other) => other.dataset.lightboxGroup === link.dataset.lightboxGroup);
-  const sizes = plates.map((plate) => {
-    const thumb = plate.querySelector('img');
-    return { width: Number(thumb?.getAttribute('width')), height: Number(thumb?.getAttribute('height')) };
-  });
-  // One frame per group, sized for its tallest plate and never past its real pixels.
-  lightbox.style.setProperty('--ratio', String(Math.min(...sizes.map((size) => size.width / size.height))));
-  lightbox.style.setProperty('--h', String(Math.max(...sizes.map((size) => size.height))));
-  // Every caption in the group sits unseen in the same grid cell as the live one, so the longest sets the height
-  // at any width or text size and stepping never moves the controls.
-  one('.lightbox__captions').replaceChildren(
-    one('.lightbox__caption'),
-    ...plates.map((plate) => {
-      const sizer = document.createElement('span');
-      sizer.textContent = plate.dataset.lightboxCaption ?? '';
-      return sizer;
-    }),
-  );
-  plateOpener = link;
-  showPlate(plates.indexOf(link));
-  root.classList.add('is-lightbox-open'); // locks page scroll behind the dialog (see style.css)
-  lightbox.showModal();
-}
-
-if (typeof HTMLDialogElement === 'function') {
-  for (const link of plateLinks) {
-    link.setAttribute('aria-haspopup', 'dialog');
-    link.addEventListener('click', (event) => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; // still a real link: open the plate in a new tab
-      event.preventDefault();
-      openLightbox(link);
-    });
+const SHOTS: Record<string, { src: string; alt: string; caption: string }> = {
+  studio: {
+    src: '/media/relentnet-home-1400.webp',
+    alt: 'The relentnet.com homepage: the headline Your business has outgrown its tools. We fix that., a Book a Call button, and a portrait of founder Brandon Harris.',
+    caption: 'relentnet.com, the studio’s own site',
+  },
+  cbg: {
+    src: '/media/relentnet-1400.webp',
+    alt: 'The Cambridge Building Group homepage built by RelentNet: a gear logo, the headline Building Nashville’s Future, and stats for years of experience and projects completed.',
+    caption: 'Cambridge Building Group, a client site',
+  },
+};
+const shot = one<HTMLElement>('#shot');
+const caption = one<HTMLElement>('#cap'); // aria-live: the caption itself is the announcement
+const showShot = swapper(one<HTMLImageElement>('#shot-img'));
+const pressShot = tabs('#shots', async (view) => {
+  const result = await showShot(SHOTS[view].src, SHOTS[view].alt);
+  if (result === 'shown') {
+    shot.dataset.v = view;
+    caption.textContent = SHOTS[view].caption;
+  } else if (result === 'failed') {
+    pressShot(shot.dataset.v ?? 'studio');
   }
-}
+});
 
-// ---------- Index filter: dim in place, never collapse, so nothing below moves ----------
-
-const rows = all<HTMLElement>('.row');
-const filters = all<HTMLButtonElement>('.filter');
-const count = one<HTMLElement>('#index-count');
-
-function applyFilter(filter: string): void {
-  let shown = 0;
-  for (const row of rows) {
-    const match = filter === 'all' || row.dataset.cat === filter;
-    row.classList.toggle('is-matched', match);
-    row.classList.toggle('is-dimmed', !match);
-    row.inert = !match; // dimmed rows keep their space but are genuinely filtered out for keyboard and screen readers
-    if (match) shown += 1;
-  }
-  for (const button of filters) button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
-  count.textContent = `Showing ${shown} of ${rows.length} entries`;
-}
-for (const button of filters) {
-  button.addEventListener('click', () => applyFilter(button.dataset.filter ?? 'all'));
-}
-applyFilter('all');
-
-// ---------- Audio preview: one <audio>, three controls, UI driven by real media events ----------
+// ---------- Never More Sure preview: one <audio>, UI driven by real media events ----------
 
 const CLIP_SECONDS = 20;
-const audio = one<HTMLAudioElement>('#preview-audio');
-const release = one<HTMLElement>('.release');
-const sleeve = one<HTMLButtonElement>('.sleeve-trigger');
-const seek = one<HTMLInputElement>('.preview__seek');
-const live = one<HTMLElement>('#preview-status');
-const errorDisplay = one<HTMLElement>('#preview-error');
-const toggles = all<HTMLButtonElement>('[data-preview-toggle]');
-const elapsed = all<HTMLElement>('[data-elapsed]');
-const labelled = toggles.filter((button) => button !== sleeve); // the sleeve keeps its long label + aria-pressed
-const miniPlayer = one<HTMLElement>('.np');
+const audio = one<HTMLAudioElement>('#au');
+const player = one<HTMLElement>('#player');
+const playButton = one<HTMLButtonElement>('#pp');
+const seek = one<HTMLInputElement>('#seek');
+const fill = one<HTMLElement>('#fill');
+const time = one<HTMLElement>('#time');
+const playerError = one<HTMLElement>('#err'); // aria-live
+const album = one<HTMLElement>('.nms');
 let hadLoadError = false;
 
-const clock = (seconds: number): string => `0:${String(Math.floor(seconds)).padStart(2, '0')}`;
+function showPlayerError(message: string): void {
+  playerError.textContent = message;
+  player.classList.toggle('failed', message !== '');
+}
 
 function syncPlayer(): void {
   const length = Number.isFinite(audio.duration) ? audio.duration : CLIP_SECONDS;
-  const time = Math.min(audio.currentTime, CLIP_SECONDS);
+  const at = Math.min(audio.currentTime, length);
   const playing = !audio.paused && !audio.ended;
-
-  const active = playing || time > 0;
-
-  root.classList.toggle('is-playing', playing);
-  // Playing, or paused part-way through: keep the record out and the top-bar mini player visible.
-  root.classList.toggle('is-preview-active', active);
-  // The mini player is about to hide: hand keyboard focus to the continuously visible theme toggle.
-  if (!active && miniPlayer.contains(document.activeElement)) themeToggle.focus({ preventScroll: true });
-  release.style.setProperty('--progress', String(Math.min(audio.currentTime / length, 1)));
-
-  sleeve.setAttribute('aria-pressed', String(playing));
-  for (const button of labelled) button.setAttribute('aria-label', playing ? 'Pause preview' : 'Play 20s preview');
-  for (const el of elapsed) el.textContent = clock(time);
-  seek.value = String(time);
-  seek.setAttribute('aria-valuetext', `${clock(time)} of ${clock(CLIP_SECONDS)}`);
+  album.classList.toggle('playing', playing); // the record slides out of the sleeve while it plays
+  playButton.classList.toggle('on', playing);
+  playButton.setAttribute('aria-label', playing ? 'Pause preview' : 'Play 20-second preview of Not Going Anywhere');
+  time.textContent = `${mmss(at)} / ${mmss(CLIP_SECONDS)}`;
+  seek.value = String(at);
+  seek.setAttribute('aria-valuetext', `${mmss(at)} of ${mmss(CLIP_SECONDS)}`);
+  fill.style.setProperty('--p', String(Math.min(at / length, 1)));
+}
+// timeupdate only fires about four times a second; this keeps the bar smooth while playing.
+function follow(): void {
+  syncPlayer();
+  if (!audio.paused) requestAnimationFrame(follow);
 }
 
-function togglePlayback(): void {
+playButton.addEventListener('click', () => {
   if (!audio.paused) {
     audio.pause();
     return;
   }
-  errorDisplay.textContent = '';
-  // Retry cleanly only on explicit user gesture after a prior load error (never inside the error listener).
+  showPlayerError('');
+  // Retry a failed file only here, on a real press, never from inside the error listener.
   if (hadLoadError || audio.error) {
     hadLoadError = false;
     audio.load();
@@ -308,21 +377,15 @@ function togglePlayback(): void {
   // play() is called synchronously inside the click so iOS Safari counts it as a user gesture.
   audio.play().catch((error: unknown) => {
     // AbortError only means pause() won the race, and a broken file reports through the 'error' event below.
-    if (error instanceof DOMException && error.name === 'NotAllowedError') {
-      const msg = 'Playback was blocked. Press play again to hear the preview.';
-      live.textContent = msg;
-      errorDisplay.textContent = msg;
-    }
+    if (error instanceof DOMException && error.name === 'NotAllowedError') showPlayerError('Playback was blocked. Press play again.');
     syncPlayer();
   });
-}
+});
 
 function seekTo(seconds: number): void {
   audio.currentTime = Math.max(0, Math.min(seconds, CLIP_SECONDS));
   syncPlayer();
 }
-
-for (const button of toggles) button.addEventListener('click', togglePlayback);
 seek.addEventListener('input', () => seekTo(Number(seek.value)));
 seek.addEventListener('keydown', (event) => {
   // The 0.1s step is right for dragging but useless on a keyboard: arrows move a full second.
@@ -333,28 +396,37 @@ seek.addEventListener('keydown', (event) => {
   seekTo(audio.currentTime + step);
 });
 
-for (const type of ['play', 'pause', 'timeupdate', 'seeked', 'loadedmetadata', 'emptied']) audio.addEventListener(type, syncPlayer);
+for (const type of ['pause', 'timeupdate', 'seeked', 'loadedmetadata', 'emptied']) audio.addEventListener(type, syncPlayer);
 audio.addEventListener('play', () => {
   hadLoadError = false;
-  errorDisplay.textContent = '';
-  live.textContent = 'Playing 20-second preview of Not Going Anywhere.';
-});
-audio.addEventListener('pause', () => {
-  if (!audio.ended && audio.currentTime > 0) live.textContent = `Preview paused at ${clock(audio.currentTime)}.`;
+  showPlayerError('');
+  follow();
 });
 audio.addEventListener('ended', () => {
-  audio.currentTime = 0; // rewind so the record slides home and the mini player clears
-  live.textContent = 'Preview finished.';
+  audio.currentTime = 0; // rewind so the record slides home
   syncPlayer();
 });
 audio.addEventListener('error', () => {
   hadLoadError = true;
-  const msg = 'The preview could not load. The full EP is on Spotify and Apple Music.';
-  live.textContent = msg;
-  errorDisplay.textContent = msg;
+  showPlayerError('Couldn’t load the preview.');
   syncPlayer();
 });
-
 audio.controls = false;
-sleeve.disabled = false;
 syncPlayer();
+
+// ---------- Filter: dim what doesn't match, in place, so nothing moves ----------
+
+const filterable = all<HTMLElement>('[data-cat]');
+tabs('#filter', (filter) => {
+  for (const el of filterable) {
+    const cats = (el.dataset.cat ?? '').split(' ');
+    const match = filter === 'all' || cats.includes('all') || cats.includes(filter);
+    el.classList.toggle('off', !match);
+    el.inert = !match; // dimmed tiles keep their space but are really filtered out for keyboard and screen readers
+  }
+  // Nothing keeps playing inside a tile you can no longer reach.
+  if (album.inert) audio.pause();
+  if (strip.inert) reel.pause();
+  else if (strip.classList.contains('open')) reel.play().catch(() => {});
+  announce(filter === 'all' ? 'Showing everything' : `Showing ${filter}`);
+});
